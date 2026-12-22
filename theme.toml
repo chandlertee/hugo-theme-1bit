@@ -1,31 +1,13 @@
-name = 'Theme name'
-license = 'MIT'
-licenselink = 'https://github.com/owner/repo/LICENSE'
-description = 'Theme description'
+name = "1-bit"
+license = "MIT"
+licenselink = "https://github.com/chandlertee/hugo-theme-1bit/blob/main/LICENSE"
+description = "A two-color blog theme in a pixel font. Light and dark follow the OS with a toggle, every image is dithered at build time, and code is highlighted with line styles instead of color."
+homepage = "https://github.com/chandlertee/hugo-theme-1bit"
+demosite = "https://chandlertee.github.io/hugo-theme-1bit/"
+tags = ["blog", "minimal", "monochrome", "dark", "light", "pixel", "retro", "responsive"]
+features = ["light and dark mode", "image dithering", "syntax highlighting", "pagination", "rss", "open graph"]
+min_version = "0.146.0"
 
-# The home page of the theme, where the source can be found
-homepage = 'https://github.com/owner/repo'
-
-# If you have a running demo of the theme
-demosite = 'https://owner.github.io/repo'
-
-# Taxonomy terms
-tags = ['blog', 'company']
-features = ['some', 'awesome', 'features']
-
-# If the theme has multiple authors
-authors = [
-  {name = 'Name of author', homepage = 'Website of author'},
-  {name = 'Name of author', homepage = 'Website of author'}
-]
-
-# If the theme has a single author
 [author]
-  name = 'Your name'
-  homepage = 'Your website'
-
-# If porting an existing theme
-[original]
-  author = 'Name of original author'
-  homepage = 'Website of original author'
-  repo = 'https://github.com/owner/repo'
+  name = "Chandler Thompson"
+  homepage = "https://chandlerthompson.dev"
