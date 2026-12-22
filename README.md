@@ -4,7 +4,7 @@ A two-color Hugo theme. `#222323` and `#f0f6f0` (the [1bit Monitor Glow](https:/
 
 **[Demo](https://chandlertee.github.io/hugo-theme-1bit/)**
 
-![The demo site: a dithered gradient and a dithered film scan under a pixel-font header](images/screenshot.png)
+![The demo site: a post title in a pixel font over a panoramic film scan, dithered to two colors](https://raw.githubusercontent.com/chandlertee/hugo-theme-1bit/main/images/screenshot.png)
 
 I built it as one piece of a small design system that uses the same colors and rules across the tools I theme. The [SugarCube theme](https://github.com/chandlertee/sugarcube-theme-1bit) for Twine came first.
 
@@ -12,7 +12,7 @@ I built it as one piece of a small design system that uses the same colors and r
 
 - **Light and dark.** Follows the reader's system setting. A toggle in the header switches between Auto, Dark and Light and remembers the choice, with no flash on load.
 - **Every image dithered at build time.** Markdown images and the `figure` shortcode go through Hugo's `images.Dither`, so photos come out in the two theme colors, drawn on the same pixel grid as the font. Can be turned off per page or site-wide.
-- **Covers and share cards, dithered too.** A post's cover shows above it and in lists, and the image people see when they share it is cropped to 1200×630 and dithered.
+- **Covers and share cards, dithered too.** A post's cover shows above it and in lists, and the image people see when they share it is cropped to 1200×630 and dithered. Posts without a cover get a card with their title in the pixel font.
 - **Code highlighting without color.** Keywords are underlined, function names get a dotted underline, comments are drawn in dither, and highlighted lines are inverted. A copy button copies the code without its line numbers. File trees and box drawings in plain text blocks join up. Works whatever your `markup.highlight` settings are.
 - **GitHub-style alerts.** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` and `> [!CAUTION]` render as boxes in the same line styles, and fold with `-` or `+`.
 - **Heading links and a table of contents.** Every heading gets a `#` link to itself. Set `toc = true` on a page for a contents box.
@@ -20,6 +20,8 @@ I built it as one piece of a small design system that uses the same colors and r
 - **Search, an archive, and every taxonomy.** Pagefind search in the theme's colors, a by-year archive page with a posts-per-month chart, a bar chart of tags, and categories or series shown alongside tags.
 - **Related posts, pagination, previous/next links, updated dates, RSS, 404.**
 - **SEO basics.** Meta description, canonical URL, per-page `noindex`, browser UI color for each mode, and Hugo's built-in Open Graph, Twitter card and schema templates. Google Analytics when you set an ID.
+- **Works in Windows high contrast mode.** The theme switches to the reader's own two colors and keeps the rest of the design.
+- **More than one language.** A language switcher in the header, and `hreflang` links for search engines.
 - **Prints clean.** Dark text on paper whatever the reader's theme, without the menu and buttons, and with link addresses written out.
 - **Shortcodes.** A dithered `figure`, a `notice` box, a click-to-play `youtube`, and styles for Hugo's built-in `details`.
 - **Room to extend.** Empty `extend-head` and `extend-footer` partials for your own scripts, a `custom.css` hook, and every interface string in `i18n/` for translation.
@@ -81,6 +83,7 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
   dateFormat = "2006-01-02"    # any Go time layout
   listCovers = true            # covers above post entries in lists
   ditherShareImages = true     # dither the Open Graph / Twitter image
+  titleCards = true            # share cards drawn from titles, for pages with no image
   sourceURL = ""               # e.g. "https://github.com/you/site/blob/main/content"
 
 [[menus.social]]               # text links above the footer line, with rel="me"
@@ -113,7 +116,9 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
 
 ### Share images
 
-Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then `images` under `[params]` for the whole site. Images Hugo can process are cropped to 1200×630 and dithered, drawn with 2px pixels so the dither survives being shown small. Set `ditherShareImages = false` to share the originals.
+Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then a card with its title, then `images` under `[params]` for the whole site. The home page tries the site's image before a card. Images Hugo can process are cropped to 1200×630 and dithered, drawn with 2px pixels so the dither survives being shown small. Set `ditherShareImages = false` to share the originals, or `titleCards = false` to skip the title cards.
+
+The cards cover Latin, Greek and Cyrillic. A title in another script uses the site's image instead.
 
 ### Pages: archive and search
 
@@ -157,7 +162,9 @@ Set `[services.googleAnalytics] id = "G-..."` and the theme adds Hugo's built-in
 
 ### Translations
 
-Every bit of interface text, from "Skip to content" to the theme toggle's labels, is in [`i18n/en.toml`](i18n/en.toml). Copy it to your site's `i18n/` under your language code to translate or reword it.
+Every bit of interface text, from "Skip to content" to the theme toggle's labels, is in [`i18n/en.toml`](https://github.com/chandlertee/hugo-theme-1bit/blob/main/i18n/en.toml). Copy it to your site's `i18n/` under your language code to translate or reword it.
+
+On a site with more than one language, a switcher shows up in the header. It goes to the page's translation, or to that language's home page if there isn't one.
 
 ### Size
 
@@ -199,7 +206,7 @@ Borders and dither patterns scale with it. Images don't, so set `pixel = 2` and 
 > Add - to start closed, + to start open.
 ```
 
-`figure` takes the same arguments as Hugo's built-in one, plus `dither`.
+`figure` takes `src`, `alt`, `title`, `caption`, `link` and `class`, like Hugo's built-in one, plus `dither`.
 
 ## Run the demo locally
 
@@ -213,7 +220,7 @@ Search needs a full build and a Pagefind pass first: `hugo --themesDir ../.. && 
 ## Credits
 
 - [1bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow) palette by [Polyducks](https://lospec.com/polyducks), via Lospec.
-- [Unscii-16](https://viznut.fi/unscii/) by Viznut, public domain. I moved its baseline and straightened its curly quotes; see [`assets/fonts/LICENSE.md`](assets/fonts/LICENSE.md).
+- [Unscii-16](https://viznut.fi/unscii/) by Viznut, public domain. I moved its baseline and straightened its curly quotes; see [`assets/fonts/LICENSE.md`](https://github.com/chandlertee/hugo-theme-1bit/blob/main/assets/fonts/LICENSE.md).
 - The demo photos are my own film scans.
 
 ## License

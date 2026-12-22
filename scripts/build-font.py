@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build assets/fonts/unscii-16.woff2 from Viznut's unscii-16.ttf.
+"""Build the theme's two copies of Unscii from Viznut's unscii-16.ttf: a
+woff2 for the browser, and a ttf that Hugo draws share cards with.
 
     pip install fonttools brotli
     curl -O https://viznut.fi/unscii/unscii-16.ttf
-    python3 scripts/build-font.py unscii-16.ttf assets/fonts/unscii-16.woff2
+    python3 scripts/build-font.py unscii-16.ttf assets/fonts
 
 Use unscii-16, which is public domain. unscii-16-full is GPL.
 
@@ -17,7 +18,7 @@ Two changes, no glyphs redrawn:
 import sys
 from fontTools.ttLib import TTFont
 
-src, dst = sys.argv[1:3]
+src, out = sys.argv[1:3]
 font = TTFont(src)
 em = font["head"].unitsPerEm
 drop = em * 3 // 16
@@ -45,5 +46,6 @@ for table in font["cmap"].tables:
         if curly in table.cmap and straight in table.cmap:
             table.cmap[curly] = table.cmap[straight]
 
+font.save(f"{out}/unscii-16.ttf")
 font.flavor = "woff2"
-font.save(dst)
+font.save(f"{out}/unscii-16.woff2")

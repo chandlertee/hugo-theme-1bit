@@ -1,3 +1,4 @@
 <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
 {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+{{ partial "languages.html" . }}
 <button class="theme-toggle" type="button" hidden data-auto="{{ T "theme_auto" }}" data-dark="{{ T "theme_dark" }}" data-light="{{ T "theme_light" }}" data-change="{{ T "change_theme" }}">{{ T "theme" }}: <span>{{ T "theme_auto" }}</span></button>

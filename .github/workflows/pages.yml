@@ -52,6 +52,17 @@ jobs:
           grep -q 'notice notice-warning' posts/structure/index.html
           grep -q '<math' posts/diagrams-math-video/index.html
           test -f pagefind/pagefind-ui.js
+          # A post with no cover shares a card drawn from its title.
+          grep -Eq 'og:image"? content="?[^" >]*1bit-card_hu_[^" >]*\.png' posts/search/index.html
+      - name: Check a two-language site
+        run: |
+          mkdir -p /tmp/multi/content /tmp/multi/themes
+          ln -s "$PWD" /tmp/multi/themes/hugo-theme-1bit
+          printf 'baseURL = "https://example.org/"\ntitle = "T"\ntheme = "hugo-theme-1bit"\n[languages.en]\nweight = 1\n[languages.de]\nweight = 2\n' > /tmp/multi/hugo.toml
+          printf -- '---\ntitle: A\n---\n' | tee /tmp/multi/content/a.md > /tmp/multi/content/a.de.md
+          hugo --source /tmp/multi
+          grep -q 'hreflang="de" href="https://example.org/de/a/"' /tmp/multi/public/a/index.html
+          grep -q 'class="languages"' /tmp/multi/public/a/index.html
       - if: matrix.hugo == '0.171.1'
         uses: actions/upload-pages-artifact@v3
         with:

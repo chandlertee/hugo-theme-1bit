@@ -7,6 +7,9 @@ other = "Skip to content"
 [main_menu]
 other = "Main"
 
+[languages]
+other = "Languages"
+
 [theme]
 other = "Theme"
 [theme_auto]

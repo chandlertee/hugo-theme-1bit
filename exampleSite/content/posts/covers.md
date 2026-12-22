@@ -13,6 +13,10 @@ Set `cover` in front matter to put an image above the post and above its entry i
 
 The cover is dithered like every other image. So is the card that shows up when someone shares the post: the theme crops the cover to 1200×630, dithers it at half size and scales it back up with hard pixel edges, then hands it to Hugo's built-in Open Graph and Twitter card templates.
 
-Pages without a cover fall back to their `images` front matter, then to the site's `params.images`. This demo sets a gradient as the site image, so even the home page shares in two colors.
+Pages without a cover use their `images` front matter. If there's none, the theme draws a card with the title. This is the one for [another post]({{< relref "/posts/search" >}}):
 
-Set `listCovers = false` under `[params.onebit]` to keep covers off the post lists, or `ditherShareImages = false` to share the originals.
+{{< figure src="images/title-card.png" alt="A share card: the title in large pixel type on the dark color, over a dithered fade to the light one" dither=false >}}
+
+The home page uses the site's `params.images`, which is a gradient in this demo.
+
+Set `listCovers = false` under `[params.onebit]` to keep covers off the post lists, `ditherShareImages = false` to share the originals, or `titleCards = false` to skip the title cards.

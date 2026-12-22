@@ -3,8 +3,9 @@ Overrides Hugo's internal helper of the same name, which its built-in
 opengraph.html and twitter_cards.html templates call to pick share images.
 Same return shape: a slice of dicts with Image, RelPermalink and Permalink.
 
-Order: the page's cover, then its images front matter, then the site's
-params.images. Images Hugo can process are cropped to 1200x630 and dithered
+Order: the page's cover, then its images front matter, then a card drawn
+from its title (unless titleCards = false), then the site's params.images.
+The home page tries the site's image before its title. Images Hugo can process are cropped to 1200x630 and dithered
 to the two theme colors, unless ditherShareImages = false under
 [params.onebit]. If Hugo renames its helper, share images fall back to
 Hugo's own choice, undithered.
@@ -21,7 +22,13 @@ Hugo's own choice, undithered.
 {{- $found := slice }}
 {{- with partial "cover.html" $page }}{{ $found = $found | append . }}{{ end }}
 {{- $params := $page.Params.images }}
-{{- if and (not $found) (not $params) }}{{ with site.Params.images }}{{ $params = first 1 . }}{{ end }}{{ end }}
+{{- $cards := true }}
+{{- with site.Params.onebit }}{{ if isset . "titlecards" }}{{ $cards = .titlecards }}{{ end }}{{ end }}
+{{- $card := "" }}
+{{- if and $cards (not $found) (not $params) (or $page.IsPage (and $page.IsHome (not site.Params.images))) }}
+  {{- $card = partial "title-card.html" (or $page.Title site.Title) }}
+{{- end }}
+{{- if and (not $found) (not $params) (not $card) }}{{ with site.Params.images }}{{ $params = first 1 . }}{{ end }}{{ end }}
 {{- range $params }}
   {{- $u := urls.Parse . }}
   {{- if $u.IsAbs }}
@@ -34,6 +41,9 @@ Hugo's own choice, undithered.
 {{- end }}
 
 {{- $imgs := slice }}
+{{- with $card }}
+  {{- $imgs = $imgs | append (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) }}
+{{- end }}
 {{- range $found }}
   {{- $type := printf "%T" . }}
   {{- if eq $type "string" }}

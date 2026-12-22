@@ -1,0 +1,44 @@
+{{- /*
+Returns a 1200x630 share image with a title and the site's name drawn in the
+theme's font, or nothing if the title has letters the font doesn't.
+Text is wrapped here, one images.Text per line, so lines break the same way
+in every Hugo version. Sizes are multiples of 16, so letters stay two-color.
+
+@context {string} title
+*/}}
+{{- $out := "" }}
+{{- $title := . | plainify | htmlUnescape | truncate 130 }}
+{{- /* Latin, Greek, Cyrillic, punctuation, arrows, boxes and blocks */}}
+{{- $missing := findRE `[^\x{20}-\x{17F}\x{370}-\x{3FF}\x{400}-\x{45F}\x{2010}-\x{2026}\x{2190}-\x{2193}\x{2500}-\x{25A0}]` (print $title site.Title) 1 }}
+{{- $base := resources.Get "images/1bit-card.png" }}
+{{- $font := resources.Get "fonts/unscii-16.ttf" }}
+{{- if and $title (not $missing) $base $font }}
+  {{- /* Big if it fits in three lines, else smaller. */}}
+  {{- $lines := slice }}
+  {{- $size := 96 }}
+  {{- range $try := slice 96 64 }}
+    {{- if or (not $lines) (gt (len $lines) 3) }}
+      {{- $size = $try }}
+      {{- $max := div 1072 (div $try 2) }}
+      {{- $lines = slice }}
+      {{- $line := "" }}
+      {{- range split $title " " }}
+        {{- $next := cond (eq $line "") . (print $line " " .) }}
+        {{- if and $line (gt (strings.RuneCount $next) $max) }}
+          {{- $lines = $lines | append $line }}
+          {{- $line = . }}
+        {{- else }}
+          {{- $line = $next }}
+        {{- end }}
+      {{- end }}
+      {{- $lines = $lines | append $line }}
+    {{- end }}
+  {{- end }}
+  {{- $f := slice }}
+  {{- range $i, $line := $lines }}
+    {{- $f = $f | append (images.Text $line (dict "color" "#f0f6f0" "size" $size "x" 64 "y" (add 48 (mul $i $size)) "font" $font)) }}
+  {{- end }}
+  {{- $f = $f | append (images.Text (truncate 44 site.Title) (dict "color" "#222323" "size" 48 "x" 64 "y" 564 "font" $font)) }}
+  {{- $out = $base | images.Filter $f }}
+{{- end }}
+{{- return $out }}

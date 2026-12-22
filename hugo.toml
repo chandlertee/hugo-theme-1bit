@@ -30,6 +30,8 @@
   listCovers = true
   # Crop share images (Open Graph, Twitter) to 1200x630 and dither them.
   ditherShareImages = true
+  # Draw a share image from the title of pages that don't have an image.
+  titleCards = true
   # A link from each page to its source, e.g.
   # "https://github.com/you/site/blob/main/content". Off when empty.
   sourceURL = ""

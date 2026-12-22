@@ -60,6 +60,20 @@
   --1bit-line: var(--1bit-px) solid var(--fg);
 }
 
+/* Windows high contrast: swap in the reader's own two colors and keep the
+   rest of the design. Without this the browser drops every inverted
+   background, dither and inset line, and state goes with them. */
+@media screen and (forced-colors: active) {
+  :root {
+    --bg: Canvas !important;
+    --fg: CanvasText !important;
+    forced-color-adjust: none;
+  }
+  .theme-toggle {
+    display: none; /* the system has picked the colors */
+  }
+}
+
 /* ------------------------------------------------------------------ *
  * Base
  * ------------------------------------------------------------------ */
@@ -362,6 +376,11 @@ button:disabled:hover {
 }
 .theme-toggle {
   margin-left: auto;
+}
+
+/* Language switcher, on sites with more than one */
+.site-header .languages {
+  flex: none;
 }
 
 .site-footer {
@@ -722,6 +741,15 @@ pre {
   background: none;
 }
 
+/* solid comments for anyone who asked for more contrast */
+@media (prefers-contrast: more), (forced-colors: active) {
+  .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1,
+  .chroma .cs, .chroma .cp, .chroma .cpf {
+    color: inherit;
+    background: none;
+  }
+}
+
 /* errors and diffs */
 .chroma .err {
   text-decoration: underline wavy;
@@ -796,7 +824,7 @@ ul.archive > li::before {
   body {
     padding: 0.5rem;
   }
-  .site-header nav {
+  .site-header nav:not(.languages) {
     order: 3;
     flex-basis: 100%;
     margin-top: 0.25rem;
