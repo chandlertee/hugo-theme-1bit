@@ -1,6 +1,6 @@
 +++
 title = "Diagrams, math and video"
-date = 2026-12-21T23:30:00-06:00
+date = 2026-11-21T20:00:00-06:00
 tags = ["reference"]
 series = ["What the theme does"]
 +++
@@ -32,8 +32,8 @@ $$
 
 ## Video
 
-Hugo's `youtube` shortcode is replaced with one that loads nothing from YouTube until you click. The thumbnail is fetched once at build time and dithered like every other image:
+Hugo's `youtube` shortcode is replaced with one that loads nothing from YouTube until you click. The thumbnail is fetched once at build time and dithered like every other image. This one was nearly 1-bit to begin with:
 
-{{< youtube id="jNQXAC9IVRw" title="Me at the zoo" >}}
+{{< youtube id="FtutLA63Cp8" title="Bad Apple!!" >}}
 
 Without JavaScript, it's a link to the video.

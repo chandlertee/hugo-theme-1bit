@@ -1,7 +1,9 @@
+{{- /* Older on the left, newer on the right, same as the links under a post.
+       Lists run newest first, so the next page is the older one. */}}
 {{- if gt .TotalPages 1 }}
 <nav class="pager" aria-label="{{ T "pages" }}">
-  {{- if .HasPrev }}<a class="button" href="{{ .Prev.URL }}" rel="prev"><span aria-hidden="true">←</span> {{ T "newer" }}</a>{{ else }}<span class="button" aria-disabled="true"><span aria-hidden="true">←</span> {{ T "newer" }}</span>{{ end }}
+  {{- if .HasNext }}<a class="button" href="{{ .Next.URL }}" rel="next"><span aria-hidden="true">←</span> {{ T "older" }}</a>{{ else }}<span class="button" aria-disabled="true"><span aria-hidden="true">←</span> {{ T "older" }}</span>{{ end }}
   <span class="pager-count">{{ .PageNumber }} / {{ .TotalPages }}</span>
-  {{- if .HasNext }}<a class="button" href="{{ .Next.URL }}" rel="next">{{ T "older" }} <span aria-hidden="true">→</span></a>{{ else }}<span class="button" aria-disabled="true">{{ T "older" }} <span aria-hidden="true">→</span></span>{{ end }}
+  {{- if .HasPrev }}<a class="button" href="{{ .Prev.URL }}" rel="prev">{{ T "newer" }} <span aria-hidden="true">→</span></a>{{ else }}<span class="button" aria-disabled="true">{{ T "newer" }} <span aria-hidden="true">→</span></span>{{ end }}
 </nav>
 {{- end }}

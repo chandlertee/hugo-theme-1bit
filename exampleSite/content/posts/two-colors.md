@@ -1,7 +1,7 @@
 +++
 title = "Why two colors"
-date = 2026-12-09T19:00:00-06:00
-tags = ["notes"]
+date = 2026-03-14T20:00:00-05:00
+tags = ["design"]
 +++
 
 Most themes say things with color: blue for links, red for danger, gray for disabled. Take color away and you need another way to say the same things.

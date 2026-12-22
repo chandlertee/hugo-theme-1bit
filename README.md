@@ -77,6 +77,7 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
   headingAnchors = true        # a # link after each heading
   toc = false                  # contents box on every page (or toc = true per page)
   related = true               # up to three related posts under each post
+  prevNext = true              # older/newer links under each post
   dateFormat = "2006-01-02"    # any Go time layout
   listCovers = true            # covers above post entries in lists
   ditherShareImages = true     # dither the Open Graph / Twitter image
@@ -132,7 +133,7 @@ Search uses [Pagefind](https://pagefind.app), which indexes the built site, so r
 hugo && npx -y pagefind --site public
 ```
 
-Only posts and pages are indexed, not lists, and their tags and contents boxes are left out.
+Only posts and pages are indexed, not lists, and their dates, tags and contents boxes are left out.
 
 ### Math and diagrams
 
@@ -183,7 +184,7 @@ Borders and dither patterns scale with it. Images don't, so set `pixel = 2` and 
 
 {{< details summary="More" >}}Hugo's built-in details, styled to match.{{< /details >}}
 
-{{< youtube id="jNQXAC9IVRw" title="Me at the zoo" start="5" >}}
+{{< youtube id="FtutLA63Cp8" title="Bad Apple!!" start="5" >}}
 ```
 
 `youtube` replaces Hugo's built-in one. It shows a dithered thumbnail, fetched once at build time, and loads a `youtube-nocookie.com` player only when the reader clicks. Without JavaScript it's a link to the video.

@@ -22,6 +22,8 @@
   toc = false
   # Up to three related posts under each post. Pages can set related = false.
   related = true
+  # Older and newer links under each post. Pages can set prevNext = false.
+  prevNext = true
   # Any Go time layout, e.g. "Jan 2, 2006". Month names follow the site's language.
   dateFormat = "2006-01-02"
   # Show a post's cover above its entry in lists, not just on the post.

@@ -1,6 +1,6 @@
 +++
 title = "Code without color"
-date = 2026-12-21T20:20:00-06:00
+date = 2026-06-27T20:00:00-05:00
 tags = ["code", "reference"]
 +++
 

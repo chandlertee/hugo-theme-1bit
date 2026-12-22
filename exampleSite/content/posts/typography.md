@@ -1,7 +1,7 @@
 +++
 title = "Typography"
-date = 2026-12-21T20:00:00-06:00
-tags = ["reference"]
+date = 2026-05-16T20:00:00-05:00
+tags = ["design", "reference"]
 +++
 
 Every element Markdown can produce, in two colors. Unscii has one weight and no italic, so **strong** is inverted and *emphasis* is a dotted underline.

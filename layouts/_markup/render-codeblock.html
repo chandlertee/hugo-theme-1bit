@@ -7,7 +7,7 @@
 {{- $opts := merge .Options (dict "noClasses" false) }}
 {{- $art := and (eq $lang "text") (findRE `[\x{2500}-\x{259F}\x{1FB00}-\x{1FBFF}]` .Inner 1) }}
 <div class="code{{ if $art }} code-art{{ end }}">
-  <div class="code-bar">
+  <div class="code-bar" data-pagefind-ignore>
     {{- if ne $lang "text" }}<span class="code-lang">{{ $lang }}</span>{{ end -}}
     <button class="code-copy" type="button" hidden data-copied="{{ T "copied" }}">{{ T "copy" }}</button>
   </div>

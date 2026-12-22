@@ -1,6 +1,6 @@
 +++
 title = "Every image, dithered"
-date = 2026-12-21T20:10:00-06:00
+date = 2026-06-20T20:00:00-05:00
 tags = ["images", "reference"]
 +++
 

@@ -1,6 +1,6 @@
 +++
 title = "Covers and share cards"
-date = 2026-12-21T23:20:00-06:00
+date = 2026-11-07T20:00:00-06:00
 tags = ["images", "reference"]
 series = ["What the theme does"]
 cover = "images/east-end.jpg"

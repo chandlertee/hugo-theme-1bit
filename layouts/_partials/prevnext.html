@@ -1,10 +1,14 @@
-{{- if .IsPage }}
+{{- /* Older on the left, newer on the right. Only for pages in a section:
+       top-level ones like About aren't a sequence. Turn off with
+       prevNext = false under [params.onebit] or in front matter. */}}
+{{- $on := and .IsPage (not .CurrentSection.IsHome) }}
+{{- with site.Params.onebit }}{{ if isset . "prevnext" }}{{ $on = and $on .prevnext }}{{ end }}{{ end }}
+{{- if isset .Params "prevnext" }}{{ $on = and .Params.prevnext .IsPage (not .CurrentSection.IsHome) }}{{ end }}
 {{- $newer := .NextInSection }}
 {{- $older := .PrevInSection }}
-{{- if or $newer $older }}
+{{- if and $on (or $newer $older) }}
 <nav class="prevnext" aria-label="{{ T "more_posts" }}">
   {{- with $older }}<a href="{{ .RelPermalink }}" rel="prev"><span><span aria-hidden="true">←</span> {{ T "older" }}</span>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
   {{- with $newer }}<a href="{{ .RelPermalink }}" rel="next"><span>{{ T "newer" }} <span aria-hidden="true">→</span></span>{{ .LinkTitle }}</a>{{ end }}
 </nav>
-{{- end }}
 {{- end }}

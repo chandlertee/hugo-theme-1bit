@@ -4,5 +4,5 @@
 {{- with site.Params.onebit }}{{ if isset . "headinganchors" }}{{ $anchors = .headinganchors }}{{ end }}{{ end }}
 <h{{ .Level }} id="{{ .Anchor }}"{{ with .Attributes.class }} class="{{ . }}"{{ end }}>
   {{- .Text }}
-  {{- if $anchors }} <a class="anchor" href="#{{ .Anchor }}" aria-label="{{ T "link_to_section" (dict "Title" (.Text | plainify)) }}">#</a>{{ end -}}
+  {{- if $anchors }} <a class="anchor" data-pagefind-ignore href="#{{ .Anchor }}" aria-label="{{ T "link_to_section" (dict "Title" (.Text | plainify)) }}">#</a>{{ end -}}
 </h{{ .Level }}>
