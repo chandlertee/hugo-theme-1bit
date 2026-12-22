@@ -62,3 +62,22 @@ other = "Home"
 other = "RSS"
 [social]
 other = "Elsewhere"
+
+[copy]
+other = "Copy"
+[copied]
+other = "Copied"
+
+[updated]
+other = "updated"
+[view_source]
+other = "View source"
+
+[video]
+other = "Video"
+[play]
+other = "Play"
+[search_needs_js]
+other = "Search needs JavaScript."
+[search_not_built]
+other = "Search isn't built yet. Run Pagefind after Hugo: npx -y pagefind --site public"

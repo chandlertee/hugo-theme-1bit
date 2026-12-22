@@ -39,6 +39,19 @@ jobs:
         run: |
           hugo --gc --minify --themesDir ../.. \
             ${{ steps.pages.outputs.base_url && format('--baseURL {0}/', steps.pages.outputs.base_url) || '' }}
+      - name: Index for search
+        working-directory: exampleSite
+        run: npx -y pagefind@1 --site public
+      - name: Check the build
+        working-directory: exampleSite/public
+        run: |
+          # The share card is the dithered crop, not the original jpg. This
+          # rests on overriding a Hugo-internal partial, so check it on every
+          # Hugo version in the matrix.
+          grep -Eq 'og:image"? content="?[^" >]*east-end_hu_[^" >]*\.png' posts/covers/index.html
+          grep -q 'notice notice-warning' posts/structure/index.html
+          grep -q '<math' posts/diagrams-math-video/index.html
+          test -f pagefind/pagefind-ui.js
       - if: matrix.hugo == '0.171.1'
         uses: actions/upload-pages-artifact@v3
         with:

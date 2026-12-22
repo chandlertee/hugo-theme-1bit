@@ -4,7 +4,7 @@
 {{- with site.Params.onebit }}{{ if isset . "toc" }}{{ $on = .toc }}{{ end }}{{ end }}
 {{- if isset .Params "toc" }}{{ $on = .Params.toc }}{{ end }}
 {{- if and $on (ge (len .Fragments.HeadingsMap) 2) }}
-<details class="toc" open>
+<details class="toc" open data-pagefind-ignore>
   <summary>{{ T "contents" }}</summary>
   {{ .TableOfContents }}
 </details>

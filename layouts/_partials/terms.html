@@ -1,7 +1,16 @@
-{{- with .page.GetTerms .taxonomy }}
-<ul class="terms" aria-label="{{ (index . 0).Parent.LinkTitle }}">
-  {{- range . }}
-  <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
-  {{- end }}
+{{- /* Every taxonomy the site defines, one row each. Tags read as #tag;
+       any other taxonomy gets its name as a label: "Series: Building 1-bit". */}}
+{{- $page := . }}
+{{- range $plural, $_ := site.Taxonomies }}
+  {{- with $page.GetTerms $plural }}
+    {{- $tax := (index . 0).Parent }}
+<ul class="terms terms-{{ $plural | urlize }}" data-pagefind-ignore aria-label="{{ $tax.LinkTitle }}">
+    {{- if ne $plural "tags" }}
+  <li class="terms-label">{{ $tax.LinkTitle }}:</li>
+    {{- end }}
+    {{- range . }}
+  <li><a href="{{ .RelPermalink }}">{{ if eq $plural "tags" }}#{{ end }}{{ .LinkTitle }}</a></li>
+    {{- end }}
 </ul>
+  {{- end }}
 {{- end }}

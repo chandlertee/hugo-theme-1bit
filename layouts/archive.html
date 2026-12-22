@@ -1,0 +1,17 @@
+{{- /* Every post in mainSections, grouped by year.
+       Use it with a page whose front matter sets layout = "archive". */}}
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  {{- $pages := where site.RegularPages "Type" "in" site.MainSections }}
+  {{- range $pages.GroupByPublishDate "2006" }}
+  <section class="archive-year">
+    <h2 id="{{ .Key }}">{{ .Key }} <span class="archive-count">{{ len .Pages }}</span></h2>
+    <ul class="archive">
+      {{- range .Pages }}
+      <li><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+    </ul>
+  </section>
+  {{- end }}
+{{ end }}

@@ -12,12 +12,16 @@ I built it as one piece of a small design system that uses the same colors, font
 
 - **Light and dark.** Follows the reader's system setting. A toggle in the header switches between Auto, Dark and Light and remembers the choice, with no flash on load.
 - **Every image dithered at build time.** Markdown images and the `figure` shortcode go through Hugo's `images.Dither`, so photos come out in the two theme colors, drawn on the same pixel grid as the font. Can be turned off per page or site-wide.
-- **Code highlighting without color.** Keywords are underlined, function names get a dotted underline, comments are drawn in dither, and highlighted lines are inverted. Works whatever your `markup.highlight` settings are.
+- **Covers and share cards, dithered too.** A post's cover shows above it and in lists, and the image people see when they share it is cropped to 1200×630 and dithered.
+- **Code highlighting without color.** Keywords are underlined, function names get a dotted underline, comments are drawn in dither, and highlighted lines are inverted. A copy button copies the code without its line numbers. Works whatever your `markup.highlight` settings are.
 - **GitHub-style alerts.** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` and `> [!CAUTION]` render as boxes in the same line styles, and fold with `-` or `+`.
 - **Heading links and a table of contents.** Every heading gets a `#` link to itself. Set `toc = true` on a page for a contents box.
-- **Related posts, pagination, previous/next links, tags, RSS, 404.**
-- **SEO basics.** Meta description, canonical URL, and Hugo's built-in Open Graph, Twitter card and schema templates. Google Analytics when you set an ID.
-- **Shortcodes.** A dithered `figure`, a `notice` box, and styles for Hugo's built-in `details`.
+- **Diagrams, math and video in two colors.** Mermaid diagrams follow the light/dark toggle, math renders to MathML at build time, and YouTube embeds load nothing until clicked.
+- **Search, an archive, and every taxonomy.** Pagefind search in the theme's colors, a by-year archive page, and categories or series shown alongside tags.
+- **Related posts, pagination, previous/next links, updated dates, RSS, 404.**
+- **SEO basics.** Meta description, canonical URL, per-page `noindex`, browser UI color for each mode, and Hugo's built-in Open Graph, Twitter card and schema templates. Google Analytics when you set an ID.
+- **Prints clean.** Dark text on paper whatever the reader's theme, without the menu and buttons, and with link addresses written out.
+- **Shortcodes.** A dithered `figure`, a `notice` box, a click-to-play `youtube`, and styles for Hugo's built-in `details`.
 - **Room to extend.** Empty `extend-head` and `extend-footer` partials for your own scripts, a `custom.css` hook, and every interface string in `i18n/` for translation.
 
 ### The rules
@@ -49,6 +53,14 @@ Then in `hugo.toml`:
 theme = "hugo-theme-1bit"
 ```
 
+Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site` once, then add to `hugo.toml`:
+
+```toml
+[module]
+  [[module.imports]]
+    path = "github.com/chandlertee/hugo-theme-1bit"
+```
+
 ## Configure
 
 ```toml
@@ -66,6 +78,9 @@ theme = "hugo-theme-1bit"
   toc = false                  # contents box on every page (or toc = true per page)
   related = true               # up to three related posts under each post
   dateFormat = "2006-01-02"    # any Go time layout
+  listCovers = true            # covers above post entries in lists
+  ditherShareImages = true     # dither the Open Graph / Twitter image
+  sourceURL = ""               # e.g. "https://github.com/you/site/blob/main/content"
 
 [[menus.social]]               # text links above the footer line, with rel="me"
   name = "GitHub"
@@ -83,17 +98,57 @@ theme = "hugo-theme-1bit"
 
 `ditherMethod` takes any method [`images.Dither`](https://gohugo.io/functions/images/dither/) supports. Floyd–Steinberg keeps the most tone. Atkinson, the early-Mac look, clips the ends of a gradient to solid.
 
-To keep one page's images in color, add `dither = false` to its front matter. Pages can also set `toc` and `related` to override the site setting.
+### Front matter
+
+| Key | Does |
+| --- | --- |
+| `cover`, `coverAlt` | An image above the post and its list entry: a file in the page bundle or under `assets/`. A bundle image named `*cover*` or `*feature*` works without it. |
+| `images` | Share images, if there's no cover. |
+| `toc` | `true` for a contents box. |
+| `related` | `false` to hide related posts. |
+| `dither` | `false` to keep this page's images in color. |
+| `lastmod` | Shown as "updated" when it's a later day than `date`. Or set `enableGitInfo = true` in the site config. |
+| `noindex` | `true` to ask search engines to skip the page. Add `sitemap = { disable = true }` to keep it out of the sitemap too. |
 
 ### Share images
 
-Open Graph and Twitter cards use Hugo's built-in templates, which look for an image in this order:
+Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then `images` under `[params]` for the whole site. Images Hugo can process are cropped to 1200×630 and dithered, drawn with the same pixel size as images on the page. Set `ditherShareImages = false` to share the originals.
 
-1. `images = ["cover.jpg"]` in the page's front matter
-2. an image in the page bundle whose name contains `feature`, `cover` or `thumbnail`
-3. `images = ["og.png"]` under `[params]` for the whole site
+### Pages: archive and search
 
-These go out as they are, not dithered.
+Make a page with `layout = "archive"` for every post grouped by year, and one with `layout = "search"` for search:
+
+```toml
+# content/archive.md          # content/search.md
++++                           +++
+title = "Archive"             title = "Search"
+layout = "archive"            layout = "search"
++++                           +++
+```
+
+Search uses [Pagefind](https://pagefind.app), which indexes the built site, so run it after Hugo. On Netlify, Cloudflare Pages and the like, set the build command to:
+
+```sh
+hugo && npx -y pagefind --site public
+```
+
+Only posts and pages are indexed, not lists, and their tags and contents boxes are left out.
+
+### Math and diagrams
+
+Math needs Goldmark's passthrough extension, which only the site config can turn on:
+
+```toml
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+    inline = [['$', '$']]
+```
+
+It renders to MathML at build time, with no script. Letters and digits use the pixel font; symbols it doesn't have fall back to the system's math font.
+
+Diagrams need nothing: a code block marked `mermaid` loads Mermaid from a CDN on that page only, and the stylesheet redraws it in the two colors. Point `mermaidURL` somewhere else to self-host it.
 
 ### Analytics and your own scripts
 
@@ -124,7 +179,11 @@ Every border, dither and image pixel scales with it. Set `pixel = 1` to match im
 {{< notice aside "By the way" >}}Dashed border, for the skippable.{{< /notice >}}
 
 {{< details summary="More" >}}Hugo's built-in details, styled to match.{{< /details >}}
+
+{{< youtube id="jNQXAC9IVRw" title="Me at the zoo" start="5" >}}
 ```
+
+`youtube` replaces Hugo's built-in one. It shows a dithered thumbnail, fetched once at build time, and loads a `youtube-nocookie.com` player only when the reader clicks. Without JavaScript it's a link to the video.
 
 `notice` also takes the alert types (`tip`, `important`, `caution`). Or skip the shortcode and write an alert in plain Markdown:
 
@@ -144,6 +203,8 @@ Every border, dither and image pixel scales with it. Set `pixel = 1` to match im
 cd exampleSite
 hugo server --themesDir ../..
 ```
+
+Search needs a full build and a Pagefind pass first: `hugo --themesDir ../.. && npx -y pagefind --site public`, then serve `public/`.
 
 ## Credits
 

@@ -1,14 +1,21 @@
 {{ define "main" }}
-<article>
+<article data-pagefind-body>
   <header>
     <h1>{{ .Title }}</h1>
     {{- if not .Date.IsZero }}
     {{ partial "meta.html" . }}
     {{- end }}
   </header>
+  {{- with partial "cover.html" . }}
+  <div class="cover">{{ partial "image.html" (dict "page" $ "res" . "src" "" "alt" ($.Params.coverAlt | default "")) }}</div>
+  {{- end }}
   {{ partial "toc.html" . }}
   {{ .Content }}
-  {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
+  {{ partial "terms.html" . }}
+  {{- $src := "" }}{{ with site.Params.onebit }}{{ $src = .sourceurl }}{{ end }}
+  {{- if and $src .File }}
+  <p class="source" data-pagefind-ignore><a href="{{ strings.TrimSuffix "/" $src }}/{{ replace .File.Path "\\" "/" }}">{{ T "view_source" }}</a></p>
+  {{- end }}
 </article>
 {{ partial "related.html" . }}
 {{ partial "prevnext.html" . }}

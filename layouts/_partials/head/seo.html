@@ -3,6 +3,9 @@
 {{- with $desc }}
 <meta name="description" content="{{ . }}">
 {{- end }}
+{{- if or .Params.noindex (eq .Params.robots "noindex") }}
+<meta name="robots" content="noindex">
+{{- end }}
 <link rel="canonical" href="{{ .Permalink }}">
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">

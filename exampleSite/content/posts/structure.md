@@ -1,7 +1,9 @@
 +++
 title = "Headings, alerts and contents"
 date = 2026-12-21T22:45:00-06:00
+lastmod = 2026-12-22T00:40:00-06:00
 tags = ["reference"]
+series = ["What the theme does"]
 toc = true
 +++
 

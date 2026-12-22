@@ -1,8 +1,12 @@
 {{- /* Always emit Chroma classes, so the two-color style in 1bit.css applies
-       whatever the site's markup.highlight settings are. */}}
+       whatever the site's markup.highlight settings are. The copy button
+       stays hidden until 1bit.js finds a clipboard to copy to. */}}
 {{- $lang := or .Type "text" }}
 {{- $opts := merge .Options (dict "noClasses" false) }}
 <div class="code">
-  {{- if ne $lang "text" }}<span class="code-lang">{{ $lang }}</span>{{ end }}
+  <div class="code-bar">
+    {{- if ne $lang "text" }}<span class="code-lang">{{ $lang }}</span>{{ end -}}
+    <button class="code-copy" type="button" hidden data-copied="{{ T "copied" }}">{{ T "copy" }}</button>
+  </div>
   {{- transform.Highlight .Inner $lang $opts }}
 </div>

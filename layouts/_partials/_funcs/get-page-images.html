@@ -1,0 +1,54 @@
+{{- /*
+Overrides Hugo's internal helper of the same name, which its built-in
+opengraph.html and twitter_cards.html templates call to pick share images.
+Same return shape: a slice of dicts with Image, RelPermalink and Permalink.
+
+Order: the page's cover, then its images front matter, then the site's
+params.images. Images Hugo can process are cropped to 1200x630 and dithered
+to the two theme colors, unless ditherShareImages = false under
+[params.onebit]. If Hugo renames its helper, share images fall back to
+Hugo's own choice, undithered.
+*/}}
+{{- $page := . }}
+{{- $dither := true }}
+{{- with site.Params.onebit }}{{ if isset . "dithershareimages" }}{{ $dither = .dithershareimages }}{{ end }}{{ end }}
+{{- $px := 2 }}
+{{- with site.Params.onebit }}{{ with .pixel }}{{ $px = . }}{{ end }}{{ end }}
+{{- $method := "FloydSteinberg" }}
+{{- with site.Params.onebit }}{{ with .dithermethod }}{{ $method = . }}{{ end }}{{ end }}
+
+{{- /* Collect candidates: resources where we can find them, else URLs. */}}
+{{- $found := slice }}
+{{- with partial "cover.html" $page }}{{ $found = $found | append . }}{{ end }}
+{{- $params := $page.Params.images }}
+{{- if and (not $found) (not $params) }}{{ with site.Params.images }}{{ $params = first 1 . }}{{ end }}{{ end }}
+{{- range $params }}
+  {{- $u := urls.Parse . }}
+  {{- if $u.IsAbs }}
+    {{- $found = $found | append . }}
+  {{- else }}
+    {{- with $page.Resources.Get . }}{{ $found = $found | append . }}
+    {{- else }}{{ with resources.Get . }}{{ $found = $found | append . }}
+    {{- else }}{{ $found = $found | append (relURL .) }}{{ end }}{{ end }}
+  {{- end }}
+{{- end }}
+
+{{- $imgs := slice }}
+{{- range $found }}
+  {{- $type := printf "%T" . }}
+  {{- if eq $type "string" }}
+    {{- $u := urls.Parse . }}
+    {{- $abs := cond $u.IsAbs . (absURL .) }}
+    {{- $imgs = $imgs | append (dict "RelPermalink" . "Permalink" $abs) }}
+  {{- else if and $dither (in (slice "jpeg" "png" "webp" "tiff" "bmp") .MediaType.SubType) }}
+    {{- $w := div 1200 $px }}
+    {{- $h := div 630 $px }}
+    {{- $f := slice images.Grayscale (images.Dither (dict "colors" (slice "#222323" "#f0f6f0") "method" $method)) }}
+    {{- $card := (.Fill (printf "%dx%d Center png" $w $h)) | images.Filter $f }}
+    {{- $card = $card.Resize "1200x630 NearestNeighbor png" }}
+    {{- $imgs = $imgs | append (dict "Image" $card "RelPermalink" $card.RelPermalink "Permalink" $card.Permalink) }}
+  {{- else }}
+    {{- $imgs = $imgs | append (dict "Image" . "RelPermalink" .RelPermalink "Permalink" .Permalink) }}
+  {{- end }}
+{{- end }}
+{{- return $imgs }}

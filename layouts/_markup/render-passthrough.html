@@ -1,0 +1,13 @@
+{{- /* Math, rendered to MathML at build time: no JavaScript, and it takes the
+       text color, so it's two-color for free. Needs Goldmark's passthrough
+       extension turned on in the site config (see the README). */}}
+{{- $block := eq .Type "block" }}
+{{- $opts := dict "output" "mathml" "displayMode" $block }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- warnf "1-bit: couldn't render math in %s: %s" $.Page.File.Path . }}
+    {{- if $block }}<pre class="math-error">{{ $.Inner }}</pre>{{ else }}<code class="math-error">{{ $.Inner }}</code>{{ end }}
+  {{- else }}
+    {{- if $block }}<div class="math">{{ .Value }}</div>{{ else }}{{ .Value }}{{ end }}
+  {{- end }}
+{{- end }}

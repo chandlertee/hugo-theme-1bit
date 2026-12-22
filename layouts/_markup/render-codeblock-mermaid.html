@@ -1,0 +1,5 @@
+{{- /* ```mermaid blocks. The source shows until Mermaid (loaded from a CDN,
+       only on pages that have a diagram) draws it; 1bit.css then redraws the
+       diagram in the two theme colors, so it follows the light/dark toggle. */}}
+<pre class="mermaid">{{ .Inner | htmlEscape | safeHTML }}</pre>
+{{- .Page.Store.Set "1bit-mermaid" true }}

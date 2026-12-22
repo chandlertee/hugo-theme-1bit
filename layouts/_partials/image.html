@@ -3,6 +3,7 @@ Renders an <img>, dithered when the site and page allow it.
 
 @context {page} page
 @context {string} src     page resource, global asset, or URL
+@context {resource} res   optional: an image resource already in hand
 @context {string} alt
 @context {string} title
 @context {bool}   dither  optional override
@@ -13,8 +14,8 @@ Renders an <img>, dithered when the site and page allow it.
 {{- if isset $page.Params "dither" }}{{ $dither = $page.Params.dither }}{{ end }}
 {{- if isset . "dither" }}{{ $dither = .dither }}{{ end }}
 {{- $u := urls.Parse .src }}
-{{- $res := "" }}
-{{- if not $u.IsAbs }}
+{{- $res := or .res "" }}
+{{- if and (not $res) (not $u.IsAbs) }}
   {{- with $page.Resources.Get $u.Path }}{{ $res = . }}{{ else }}{{ with resources.Get $u.Path }}{{ $res = . }}{{ end }}{{ end }}
 {{- end }}
 {{- if and $res $dither }}

@@ -1,0 +1,15 @@
+{{- if .Store.Get "1bit-mermaid" }}
+{{- $src := "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs" }}
+{{- with site.Params.onebit }}{{ with .mermaidurl }}{{ $src = . }}{{ end }}{{ end }}
+<script type="module">
+  import mermaid from "{{ $src }}";
+  // Same size as body text, so labels stay on the font's pixel grid.
+  const size = getComputedStyle(document.documentElement).fontSize;
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: "base",
+    fontFamily: '"1bit-monogram", monospace',
+    themeVariables: { fontFamily: '"1bit-monogram", monospace', fontSize: size },
+  });
+</script>
+{{- end }}

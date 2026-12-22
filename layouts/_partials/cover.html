@@ -1,0 +1,15 @@
+{{- /*
+Returns the page's cover image resource, or nothing.
+Looks for, in order: front matter cover = "path" (a page resource or a file
+under assets/), then a page resource whose name contains "cover" or "feature".
+*/}}
+{{- $res := "" }}
+{{- with .Params.cover }}
+  {{- with $.Resources.Get . }}{{ $res = . }}{{ else }}{{ with resources.Get . }}{{ $res = . }}{{ end }}{{ end }}
+{{- end }}
+{{- if not $res }}
+  {{- with .Resources.ByType "image" }}
+    {{- with .GetMatch "{*cover*,*feature*}" }}{{ $res = . }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- return $res }}

@@ -594,13 +594,28 @@ kbd {
   margin: 0 0 1rem;
   border: var(--1bit-line);
 }
-.code-lang {
+.code-bar {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+}
+.code-lang {
   padding: 0 0.5ch;
   color: var(--bg);
   background: var(--fg);
+}
+.code-copy {
+  padding: 0 0.5ch;
+  border-width: 0 0 var(--1bit-px) var(--1bit-px);
+  line-height: inherit;
+}
+.code-copy[data-state="copied"] {
+  color: var(--bg);
+  background: var(--fg);
+}
+.code-copy[data-state="failed"] {
+  border-style: dashed;
 }
 pre {
   margin: 0;
@@ -613,7 +628,12 @@ pre {
   background: var(--bg) !important;
   color: var(--fg) !important;
 }
-.code-lang + .chroma {
+/* With line numbers, Chroma wraps a table in a div: let that scroll too. */
+.code .highlight > div.chroma {
+  overflow-x: auto;
+}
+/* Room above the first line for the language label and copy button */
+.code-bar + .highlight {
   padding-top: 1.25em;
 }
 
@@ -671,6 +691,38 @@ pre {
 .chroma .gh, .chroma .gu { text-transform: uppercase; }
 
 /* ------------------------------------------------------------------ *
+ * Covers
+ * ------------------------------------------------------------------ */
+
+.cover {
+  display: block;
+  margin: 0 0 1rem;
+}
+a.cover:hover,
+a.cover:focus-visible {
+  background: none;
+}
+.cover img {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ *
+ * Archive
+ * ------------------------------------------------------------------ */
+
+.archive {
+  padding: 0;
+}
+ul.archive > li::before {
+  content: none;
+}
+.archive time {
+  margin-right: 1ch;
+}
+.archive-count::before { content: "("; }
+.archive-count::after { content: ")"; }
+
+/* ------------------------------------------------------------------ *
  * Table of contents and related posts
  * ------------------------------------------------------------------ */
 
@@ -717,3 +769,179 @@ pre {
     grid-column: 1;
   }
 }
+
+/* ------------------------------------------------------------------ *
+ * Video (click-to-play youtube shortcode)
+ * ------------------------------------------------------------------ */
+
+.video {
+  position: relative;
+  margin: 0 0 1rem;
+  border: var(--1bit-line);
+  aspect-ratio: 16 / 9;
+}
+.video-play {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+}
+a.video-play:hover,
+a.video-play:focus-visible {
+  background: none;
+}
+.video img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video-label {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 0 0.5ch;
+  color: var(--bg);
+  background: var(--fg);
+}
+.video-play:hover .video-label,
+.video-play:focus-visible .video-label {
+  color: var(--fg);
+  background: var(--bg);
+  outline: var(--1bit-line);
+}
+.video iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Mermaid: Mermaid draws in its own colors; these put every shape back
+ * in the two theme colors, so diagrams follow the light/dark toggle.
+ * ------------------------------------------------------------------ */
+
+pre.mermaid {
+  margin: 0 0 1rem;
+  text-align: center;
+}
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+.mermaid svg :is(rect, circle, ellipse, polygon, .node path, .actor, .note, .labelBox, .loopLine) {
+  fill: var(--bg) !important;
+  stroke: var(--fg) !important;
+  stroke-width: var(--1bit-px) !important;
+}
+.mermaid svg :is(path, line, polyline, .messageLine0, .messageLine1, .relation, .transition) {
+  stroke: var(--fg) !important;
+}
+.mermaid svg :is(marker path, marker circle, .arrowheadPath, .arrowMarkerPath) {
+  fill: var(--fg) !important;
+  stroke: var(--fg) !important;
+}
+.mermaid svg :is(text, tspan, .label, .nodeLabel, foreignObject *) {
+  fill: var(--fg) !important;
+  color: var(--fg) !important;
+  font-family: var(--1bit-font) !important;
+}
+.mermaid svg :is(.edgeLabel, .edgeLabel *, .labelBkg, .edgeLabel rect) {
+  fill: var(--bg) !important;
+  background-color: var(--bg) !important;
+  color: var(--fg) !important;
+}
+.mermaid svg .edgeLabel :is(text, tspan) {
+  fill: var(--fg) !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Math (MathML from render-passthrough.html)
+ * ------------------------------------------------------------------ */
+
+.math {
+  margin: 0 0 1rem;
+  overflow-x: auto;
+}
+/* Letters and digits in the pixel font; symbols it doesn't have
+   (sums, integrals, Greek) fall back to the system math font. */
+math {
+  color: var(--fg);
+  font-family: var(--1bit-font), math;
+}
+
+/* ------------------------------------------------------------------ *
+ * Search (Pagefind's default UI, in the theme's colors and font)
+ * ------------------------------------------------------------------ */
+
+.search {
+  --pagefind-ui-scale: 1;
+  --pagefind-ui-primary: var(--fg);
+  --pagefind-ui-text: var(--fg);
+  --pagefind-ui-background: var(--bg);
+  --pagefind-ui-border: var(--fg);
+  --pagefind-ui-tag: var(--bg);
+  --pagefind-ui-border-width: var(--1bit-px);
+  --pagefind-ui-border-radius: 0;
+  --pagefind-ui-image-border-radius: 0;
+  --pagefind-ui-font: var(--1bit-font);
+}
+.search * {
+  font-size: 1rem !important;
+  opacity: 1 !important;
+}
+.search mark {
+  color: var(--bg) !important;
+  background: var(--fg) !important;
+}
+.search input {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.search input:focus-visible {
+  border-style: dashed !important;
+}
+
+/* ------------------------------------------------------------------ *
+ * Print: always the light pair (dark text on paper), no chrome, and
+ * link targets written out since paper can't be clicked.
+ * ------------------------------------------------------------------ */
+
+@media print {
+  :root {
+    --bg: var(--1bit-light) !important;
+    --fg: var(--1bit-dark) !important;
+    color-scheme: light;
+    --1bit-size: 16px;
+  }
+  body {
+    max-width: none;
+    padding: 0;
+  }
+  .skip,
+  .site-header nav,
+  .theme-toggle,
+  .code-copy,
+  .anchor,
+  .toc,
+  .related,
+  .prevnext,
+  .pager,
+  .social,
+  .source {
+    display: none !important;
+  }
+  article a[href^="http"]::after {
+    content: " <" attr(href) ">";
+  }
+  pre {
+    white-space: pre-wrap;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    break-after: avoid;
+  }
+  pre, blockquote, figure, img, .notice {
+    break-inside: avoid;
+  }
+}
+

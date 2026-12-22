@@ -5,7 +5,7 @@ description = "A two-color blog theme in a pixel font. Light and dark follow the
 homepage = "https://github.com/chandlertee/hugo-theme-1bit"
 demosite = "https://chandlertee.github.io/hugo-theme-1bit/"
 tags = ["blog", "minimal", "monochrome", "dark", "light", "pixel", "retro", "responsive"]
-features = ["light and dark mode", "image dithering", "syntax highlighting", "alerts", "table of contents", "heading anchors", "related posts", "pagination", "rss", "open graph", "i18n"]
+features = ["light and dark mode", "image dithering", "syntax highlighting", "copy code button", "cover images", "alerts", "table of contents", "heading anchors", "search", "archive", "mermaid", "math", "youtube", "related posts", "pagination", "rss", "open graph", "print styles", "i18n", "hugo modules"]
 min_version = "0.146.0"
 
 [author]

@@ -13,9 +13,14 @@ enableRobotsTXT = true
   description = "A two-color Hugo theme: #222323, #f0f6f0, a pixel font, and every image dithered at build time."
   mainSections = ["posts"]
   favicon = "favicon.png"
+  images = ["images/gradient.png"]
+
+[params.onebit]
+  sourceURL = "https://github.com/chandlertee/hugo-theme-1bit/blob/main/exampleSite/content"
 
 [taxonomies]
   tag = "tags"
+  series = "series"
 
 [[menus.main]]
   name = "Posts"
@@ -25,6 +30,14 @@ enableRobotsTXT = true
   name = "Tags"
   pageRef = "/tags"
   weight = 20
+[[menus.main]]
+  name = "Archive"
+  pageRef = "/archive"
+  weight = 25
+[[menus.main]]
+  name = "Search"
+  pageRef = "/search"
+  weight = 27
 [[menus.main]]
   name = "About"
   pageRef = "/about"
@@ -43,3 +56,8 @@ enableRobotsTXT = true
   unsafe = false
 [markup.goldmark.parser.attribute]
   block = true
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['$$', '$$']]
+    inline = [['$', '$']]

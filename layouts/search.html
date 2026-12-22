@@ -1,0 +1,20 @@
+{{- /* Search, with Pagefind (https://pagefind.app). Use it with a page whose
+       front matter sets layout = "search", and run Pagefind after Hugo:
+         hugo && npx -y pagefind --site public */}}
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <div id="search" class="search"></div>
+  <noscript><p>{{ T "search_needs_js" }}</p></noscript>
+  <link rel="stylesheet" href="{{ "pagefind/pagefind-ui.css" | relURL }}">
+  <script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      if (typeof PagefindUI === "undefined") {
+        document.getElementById("search").textContent = {{ T "search_not_built" }};
+        return;
+      }
+      new PagefindUI({ element: "#search", showImages: false, showSubResults: true, autofocus: true });
+    });
+  </script>
+{{ end }}

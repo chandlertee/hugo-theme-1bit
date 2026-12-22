@@ -1,0 +1,24 @@
+{{- /*
+Replaces Hugo's built-in youtube shortcode with a click-to-play one. Nothing
+loads from YouTube until the reader asks: the page shows a dithered thumbnail
+(fetched once, at build time) linking to the video, and 1bit.js swaps in a
+youtube-nocookie.com player on click.
+
+{{< youtube jNQXAC9IVRw >}}
+{{< youtube id="jNQXAC9IVRw" title="Me at the zoo" start="5" >}}
+*/}}
+{{- $id := or (.Get "id") (.Get 0) }}
+{{- $title := or (.Get "title") (T "video") }}
+{{- $start := .Get "start" }}
+{{- $watch := printf "https://www.youtube.com/watch?v=%s" $id }}
+{{- with $start }}{{ $watch = printf "%s&t=%ss" $watch . }}{{ end }}
+{{- $img := "" }}
+{{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id)) }}
+  {{- with .Err }}{{ warnf "1-bit: no thumbnail for YouTube video %s: %s" $id . }}{{ else }}{{ with .Value }}{{ $img = .Crop "480x270 Center" }}{{ end }}{{ end }}
+{{- end }}
+<div class="video" data-youtube="{{ $id }}"{{ with $start }} data-start="{{ . }}"{{ end }} data-title="{{ $title }}">
+  <a class="video-play" href="{{ $watch }}">
+    {{- with $img }}{{ partial "image.html" (dict "page" $.Page "res" . "src" "" "alt" "") }}{{ end }}
+    <span class="video-label">&gt; {{ T "play" }}: {{ $title }}</span>
+  </a>
+</div>
