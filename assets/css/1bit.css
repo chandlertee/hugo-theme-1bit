@@ -132,6 +132,28 @@ h4::before { content: "> "; }
 h5::before { content: ">> "; }
 h6::before { content: ">>> "; }
 
+/* The # link after each heading (render-heading.html). Shown on hover or
+   focus, always on touch screens, and inverted on the heading you landed on. */
+.anchor {
+  visibility: hidden;
+  text-decoration: none;
+}
+:is(h1, h2, h3, h4, h5, h6):hover > .anchor,
+.anchor:focus-visible,
+:target > .anchor {
+  visibility: visible;
+}
+:target > .anchor {
+  color: var(--bg);
+  background: var(--fg);
+}
+@media (hover: none) {
+  .anchor { visibility: visible; }
+}
+:target {
+  scroll-margin-top: 1rem;
+}
+
 p, ul, ol, dl, blockquote, pre, table, figure {
   margin: 0 0 1rem;
 }
@@ -181,6 +203,10 @@ nav ul > li::before,
 ul.postlist > li::before,
 ul.terms > li::before {
   content: none;
+}
+.toc ul > li::before,
+.related ul > li::before {
+  content: "•";
 }
 li > ul,
 li > ol {
@@ -330,6 +356,13 @@ button:disabled:hover {
 }
 .site-footer p {
   margin: 0;
+}
+.social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1ch;
+  margin: 0 0 0.5rem;
+  padding: 0;
 }
 
 /* ------------------------------------------------------------------ *
@@ -636,6 +669,26 @@ pre {
 .chroma .gd { text-decoration: line-through; text-decoration-thickness: var(--1bit-px); }
 .chroma .gi { text-decoration: underline; text-decoration-thickness: var(--1bit-px); }
 .chroma .gh, .chroma .gu { text-transform: uppercase; }
+
+/* ------------------------------------------------------------------ *
+ * Table of contents and related posts
+ * ------------------------------------------------------------------ */
+
+.toc ul {
+  margin: 0 0 1rem;
+}
+.toc ul ul {
+  margin: 0;
+}
+.related {
+  margin-top: 2rem;
+}
+.related h2 {
+  margin-top: 0;
+}
+.related ul {
+  margin: 0;
+}
 
 /* ------------------------------------------------------------------ *
  * Narrow screens: title and toggle on one row, menu under them,

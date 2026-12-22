@@ -1,0 +1,24 @@
+{{- /*
+Shared by the notice shortcode and the blockquote render hook (alerts).
+Takes: type, label (optional), content (rendered HTML), foldable ("+", "-" or "").
+
+Types map onto the theme's state vocabulary:
+  note, important   solid border
+  warning, caution  double border, for anything destructive or irreversible
+  aside, tip        dashed border, for the skippable
+*/}}
+{{- $styles := dict "note" "note" "important" "note" "warning" "warning" "caution" "warning" "aside" "aside" "tip" "aside" }}
+{{- $type := lower (or .type "note") }}
+{{- $style := or (index $styles $type) "note" }}
+{{- $label := or .label (T (printf "notice_%s" $type)) $type }}
+{{- if .foldable }}
+<details class="notice notice-{{ $style }}"{{ if eq .foldable "+" }} open{{ end }}>
+  <summary class="notice-label">{{ $label }}</summary>
+  {{ .content }}
+</details>
+{{- else }}
+<aside class="notice notice-{{ $style }}">
+  <p class="notice-label">{{ $label }}</p>
+  {{ .content }}
+</aside>
+{{- end }}

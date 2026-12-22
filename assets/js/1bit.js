@@ -14,8 +14,10 @@
   const apply = (mode) => {
     if (mode === "auto") root.removeAttribute("data-1bit-theme");
     else root.setAttribute("data-1bit-theme", mode);
-    button.querySelector("span").textContent = mode;
-    button.setAttribute("aria-label", `Theme: ${mode}. Change theme`);
+    // Labels come from data attributes, so they follow the site's i18n.
+    const label = button.dataset[mode] || mode;
+    button.querySelector("span").textContent = label;
+    button.setAttribute("aria-label", `${button.textContent}. ${button.dataset.change || "Change theme"}`);
   };
 
   button.hidden = false;

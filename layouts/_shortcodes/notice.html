@@ -1,14 +1,14 @@
 {{- /*
 A boxed aside. Types follow the theme's state vocabulary:
-  note    (default) solid border
-  warning double border, for anything destructive or irreversible
-  aside   dashed border, for the skippable
+  note, important   solid border
+  warning, caution  double border, for anything destructive or irreversible
+  aside, tip        dashed border, for the skippable
 
 {{< notice warning >}}This deletes everything.{{< /notice >}}
+{{< notice aside "By the way" >}}Skippable.{{< /notice >}}
 */}}
-{{- $type := or (.Get 0) (.Get "type") "note" }}
-{{- $label := or (.Get 1) (.Get "title") $type }}
-<aside class="notice notice-{{ $type }}">
-  <p class="notice-label">{{ $label }}</p>
-  {{ .Inner | .Page.RenderString (dict "display" "block") }}
-</aside>
+{{- partial "notice.html" (dict
+  "type" (or (.Get 0) (.Get "type") "note")
+  "label" (or (.Get 1) (.Get "title"))
+  "content" (.Inner | .Page.RenderString (dict "display" "block"))
+) }}

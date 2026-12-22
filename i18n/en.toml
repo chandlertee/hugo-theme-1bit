@@ -1,0 +1,64 @@
+# Interface text. Copy this file to your site's i18n/ folder under your
+# language code (de.toml, fr.toml...) to translate or reword any of it.
+
+[skip_to_content]
+other = "Skip to content"
+
+[main_menu]
+other = "Main"
+
+[theme]
+other = "Theme"
+[theme_auto]
+other = "auto"
+[theme_dark]
+other = "dark"
+[theme_light]
+other = "light"
+[change_theme]
+other = "Change theme"
+
+[reading_time]
+other = "{{ .Count }} min"
+[draft]
+other = "draft"
+
+[newer]
+other = "Newer"
+[older]
+other = "Older"
+[pages]
+other = "Pages"
+[more_posts]
+other = "More posts"
+
+[contents]
+other = "Contents"
+[related]
+other = "Related"
+[link_to_section]
+other = "Link to {{ .Title }}"
+
+[notice_note]
+other = "note"
+[notice_tip]
+other = "tip"
+[notice_important]
+other = "important"
+[notice_warning]
+other = "warning"
+[notice_caution]
+other = "caution"
+[notice_aside]
+other = "aside"
+
+[not_found_title]
+other = "404"
+[not_found_text]
+other = "Nothing here. The page you wanted is in the other color."
+[home]
+other = "Home"
+[rss]
+other = "RSS"
+[social]
+other = "Elsewhere"

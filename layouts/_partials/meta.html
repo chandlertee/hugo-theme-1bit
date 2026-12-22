@@ -1,5 +1,7 @@
+{{- $fmt := "2006-01-02" }}
+{{- with site.Params.onebit }}{{ with .dateformat }}{{ $fmt = . }}{{ end }}{{ end }}
 <p class="meta">
-  <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
-  {{- if .IsPage }} / {{ .ReadingTime }} min{{ end }}
-  {{- if .Draft }} / <span class="badge">draft</span>{{ end }}
+  <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date | time.Format $fmt }}</time>
+  {{- if .IsPage }} / {{ T "reading_time" .ReadingTime }}{{ end }}
+  {{- if .Draft }} / <span class="badge">{{ T "draft" }}</span>{{ end }}
 </p>

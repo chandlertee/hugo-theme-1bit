@@ -13,3 +13,9 @@
 {{- with site.Params.favicon }}
 <link rel="icon" href="{{ . | relURL }}">
 {{- end }}
+{{- if hugo.IsProduction }}
+{{- with site.Config.Services.GoogleAnalytics.ID }}
+{{ partial "google_analytics.html" $ }}
+{{- end }}
+{{- end }}
+{{ partial "extend-head.html" . }}

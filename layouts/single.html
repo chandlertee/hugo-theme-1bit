@@ -6,8 +6,10 @@
     {{ partial "meta.html" . }}
     {{- end }}
   </header>
+  {{ partial "toc.html" . }}
   {{ .Content }}
   {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
 </article>
+{{ partial "related.html" . }}
 {{ partial "prevnext.html" . }}
 {{ end }}

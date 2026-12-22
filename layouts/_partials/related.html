@@ -1,0 +1,17 @@
+{{- /* Up to three related posts, from Hugo's related-content index (tags and
+       date by default). Turn off with related = false under [params.onebit]. */}}
+{{- $on := true }}
+{{- with site.Params.onebit }}{{ if isset . "related" }}{{ $on = .related }}{{ end }}{{ end }}
+{{- if and $on (isset .Params "related") }}{{ $on = .Params.related }}{{ end }}
+{{- if $on }}
+{{- with site.RegularPages.Related . | first 3 }}
+<nav class="related" aria-labelledby="related-label">
+  <h2 id="related-label">{{ T "related" }}</h2>
+  <ul>
+    {{- range . }}
+    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}
+{{- end }}

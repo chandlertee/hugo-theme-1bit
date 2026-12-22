@@ -1,0 +1,9 @@
+{{- /* GitHub-style alerts (> [!NOTE], > [!WARNING] ...) render as notices.
+       Add - or + after the type to make one foldable: > [!TIP]- Title */}}
+{{- if eq .Type "alert" }}
+{{- partial "notice.html" (dict "type" .AlertType "label" .AlertTitle "content" .Text "foldable" .AlertSign) }}
+{{- else }}
+<blockquote{{ with .Attributes }}{{ range $k, $v := . }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>
+  {{ .Text }}
+</blockquote>
+{{- end }}

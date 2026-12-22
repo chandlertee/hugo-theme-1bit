@@ -1,0 +1,11 @@
+{{- /* Table of contents, on when the page sets toc: true or the site sets
+       toc = true under [params.onebit]. Needs at least two headings. */}}
+{{- $on := false }}
+{{- with site.Params.onebit }}{{ if isset . "toc" }}{{ $on = .toc }}{{ end }}{{ end }}
+{{- if isset .Params "toc" }}{{ $on = .Params.toc }}{{ end }}
+{{- if and $on (ge (len .Fragments.HeadingsMap) 2) }}
+<details class="toc" open>
+  <summary>{{ T "contents" }}</summary>
+  {{ .TableOfContents }}
+</details>
+{{- end }}

@@ -4,7 +4,7 @@
   {{ partial "head.html" . }}
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">{{ T "skip_to_content" }}</a>
   <header class="site-header">
     {{ partial "header.html" . }}
   </header>
@@ -14,5 +14,6 @@
   <footer class="site-footer">
     {{ partial "footer.html" . }}
   </footer>
+  {{ partial "extend-footer.html" . }}
 </body>
 </html>

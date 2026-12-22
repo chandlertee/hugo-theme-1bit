@@ -1,6 +1,6 @@
 {{- $page := .page }}
 {{- with index site.Menus .menuID }}
-<nav aria-label="Main">
+<nav aria-label="{{ T "main_menu" }}">
   <ul>
     {{- range . }}
       {{- $current := or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) }}

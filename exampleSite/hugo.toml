@@ -30,6 +30,15 @@ enableRobotsTXT = true
   pageRef = "/about"
   weight = 30
 
+[[menus.social]]
+  name = "GitHub"
+  url = "https://github.com/chandlertee/hugo-theme-1bit"
+  weight = 10
+[[menus.social]]
+  name = "chandlerthompson.dev"
+  url = "https://chandlerthompson.dev"
+  weight = 20
+
 [markup.goldmark.renderer]
   unsafe = false
 [markup.goldmark.parser.attribute]
