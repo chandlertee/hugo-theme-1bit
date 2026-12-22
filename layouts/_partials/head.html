@@ -1,15 +1,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s / %s" .Title site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s · %s" .Title site.Title }}{{ end }}</title>
 {{- /* Browser UI color: light when the OS is light, dark otherwise. 1bit.js
        and the script below repoint both when the reader picks a theme. */}}
 <meta name="theme-color" content="#f0f6f0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#222323">
 {{- /* Apply a saved theme choice before first paint, so there's no flash. */}}
 <script>try{var t=localStorage.getItem("1bit-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-1bit-theme",t);document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content=t==="dark"?"#222323":"#f0f6f0"})}}catch(e){}</script>
-{{- with resources.Get "fonts/monogram-extended.woff2" }}
+{{- with resources.Get "fonts/unscii-16.woff2" }}
 <link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:"1bit-monogram";src:url("{{ .RelPermalink }}") format("woff2");font-display:block}</style>
+<style>@font-face{font-family:"1bit-unscii";src:url("{{ .RelPermalink }}") format("woff2");font-display:block}</style>
 {{- end }}
 {{ partialCached "head/css.html" . }}
 {{ partialCached "head/js.html" . }}

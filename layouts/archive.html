@@ -4,9 +4,12 @@
   <h1>{{ .Title }}</h1>
   {{ .Content }}
   {{- $pages := where site.RegularPages "Type" "in" site.MainSections }}
+  {{- $max := 1 }}
+  {{- range $pages.GroupByPublishDate "2006-01" }}{{ $max = math.Max $max (len .Pages) }}{{ end }}
   {{- range $pages.GroupByPublishDate "2006" }}
   <section class="archive-year">
     <h2 id="{{ .Key }}">{{ .Key }} <span class="archive-count">{{ len .Pages }}</span></h2>
+    {{- partial "months.html" (dict "pages" .Pages "max" $max) }}
     <ul class="archive">
       {{- range .Pages }}
       <li><time datetime="{{ .PublishDate.Format "2006-01-02" }}">{{ .PublishDate.Format "01-02" }}</time> <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>

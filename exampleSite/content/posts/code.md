@@ -44,4 +44,18 @@ A diff uses the same vocabulary as everything else. Removed lines are struck thr
 hugo server --source exampleSite --themesDir ../..
 ```
 
+Plain text blocks drawn with box characters lose the space between lines, so file trees and diagrams join up:
+
+```text
+content/
+├── posts/
+│   ├── covers.md
+│   └── code.md
+└── about.md
+
+┌──────────┐    ┌──────────┐
+│  photo   ├───►│ ░░▒▒▓▓██ │
+└──────────┘    └──────────┘
+```
+
 The theme renders code blocks itself and always asks Chroma for class names, so this works without touching your site's `markup.highlight` settings.

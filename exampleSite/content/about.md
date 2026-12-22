@@ -2,7 +2,7 @@
 title = "About"
 +++
 
-I built **1-bit** as one piece of a small design system: the same two colors and font in every tool I theme. The [SugarCube theme](https://github.com/chandlertee/sugarcube-theme-1bit) for Twine came first. More of my work is at [chandlerthompson.dev](https://chandlerthompson.dev).
+I built **1-bit** as one piece of a small design system: the same two colors and rules in every tool I theme. The [SugarCube theme](https://github.com/chandlertee/sugarcube-theme-1bit) for Twine came first. More of my work is at [chandlerthompson.dev](https://chandlerthompson.dev).
 
 The rules:
 

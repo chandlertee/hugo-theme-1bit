@@ -12,10 +12,10 @@
   # Atkinson is the early-Mac look but clips shadows and highlights.
   ditherMethod = "FloydSteinberg"
   # Widest an image is shown, in CSS pixels.
-  imageWidth = 768
-  # Size of one image pixel in CSS pixels. 2 matches the font at 32px,
-  # where each pixel of a glyph is 2px.
-  pixel = 2
+  imageWidth = 640
+  # Size of one image pixel in CSS pixels. 1 matches the font at 16px,
+  # where each pixel of a glyph is 1px. Use 2 for chunkier images.
+  pixel = 1
   # A # link after each heading, shown on hover.
   headingAnchors = true
   # Contents box on every page. Pages can set toc = true on their own.

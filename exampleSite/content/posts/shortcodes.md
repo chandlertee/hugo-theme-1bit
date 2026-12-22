@@ -34,6 +34,6 @@ An aside has a dashed border, for things you can skip.
 
 Hugo's built-in `details` shortcode needs no theme code. The summary inverts when it's open:
 
-{{< details summary="Why monogram?" >}}
-It's a pixel font drawn on a grid small enough that every stroke can be one pixel wide at 32px, and it's CC0.
+{{< details summary="Why Unscii?" >}}
+It's a pixel font that stays readable at 16px, it comes with the box and block characters I use for file trees and charts, and it's in the public domain.
 {{< /details >}}

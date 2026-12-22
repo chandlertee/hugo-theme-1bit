@@ -1,0 +1,9 @@
+{{- /*
+Returns a horizontal bar made of block characters, on a ░ track. Whole
+characters only: partial blocks leave a notch before the track.
+@context {int} n    value
+@context {int} max  value of a full bar
+@context {int} w    width in characters
+*/}}
+{{- $full := math.Max 1 (math.Round (div (mul 1.0 .w .n) (math.Max .max 1))) | int }}
+{{- return print (strings.Repeat $full "█") (strings.Repeat (sub .w $full) "░") }}

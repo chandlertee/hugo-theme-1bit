@@ -1,0 +1,21 @@
+{{- /*
+A year's posts per month as a strip of block characters over month initials.
+@context {pages} pages  the year's posts
+@context {int}   max    posts in the busiest month on the site
+*/}}
+{{- $blocks := slice "▁" "▂" "▃" "▄" "▅" "▆" "▇" "█" }}
+{{- $bars := "" }}
+{{- $names := "" }}
+{{- $pages := .pages }}
+{{- $max := .max }}
+{{- range $m := seq 12 }}
+  {{- $n := 0 }}
+  {{- range $pages }}{{ if eq (int .PublishDate.Month) $m }}{{ $n = add $n 1 }}{{ end }}{{ end }}
+  {{- $c := " " }}
+  {{- if $n }}{{ $c = index $blocks (sub (math.Ceil (div (mul 8.0 $n) $max)) 1 | int) }}{{ end }}
+  {{- $bars = print $bars $c $c " " }}
+  {{- $name := time.Format "Jan" (time.AsTime (printf "2006-%02d-15" $m)) }}
+  {{- $names = print $names (substr $name 0 1 | upper) "  " }}
+{{- end }}
+<pre class="archive-months" aria-hidden="true">{{ $bars }}
+{{ $names }}</pre>

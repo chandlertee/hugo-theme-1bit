@@ -19,6 +19,6 @@ youtube-nocookie.com player on click.
 <div class="video" data-youtube="{{ $id }}"{{ with $start }} data-start="{{ . }}"{{ end }} data-title="{{ $title }}">
   <a class="video-play" href="{{ $watch }}">
     {{- with $img }}{{ partial "image.html" (dict "page" $.Page "res" . "src" "" "alt" "") }}{{ end }}
-    <span class="video-label">&gt; {{ T "play" }}: {{ $title }}</span>
+    <span class="video-label"><span aria-hidden="true">▶</span> {{ T "play" }}: {{ $title }}</span>
   </a>
 </div>

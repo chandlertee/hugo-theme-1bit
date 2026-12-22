@@ -12,8 +12,8 @@ Hugo's own choice, undithered.
 {{- $page := . }}
 {{- $dither := true }}
 {{- with site.Params.onebit }}{{ if isset . "dithershareimages" }}{{ $dither = .dithershareimages }}{{ end }}{{ end }}
+{{- /* Always 2px: cards are shown scaled down, which smears 1px dither. */}}
 {{- $px := 2 }}
-{{- with site.Params.onebit }}{{ with .pixel }}{{ $px = . }}{{ end }}{{ end }}
 {{- $method := "FloydSteinberg" }}
 {{- with site.Params.onebit }}{{ with .dithermethod }}{{ $method = . }}{{ end }}{{ end }}
 

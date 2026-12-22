@@ -1,23 +1,23 @@
 # 1-bit
 
-A two-color Hugo theme. `#222323` and `#f0f6f0` (the [1bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow) palette by Polyducks), the [monogram](https://datagoblin.itch.io/monogram) pixel font, and nothing else: no grays, no opacity, no fades.
+A two-color Hugo theme. `#222323` and `#f0f6f0` (the [1bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow) palette by Polyducks), the [Unscii](https://viznut.fi/unscii/) pixel font, and nothing else: no grays, no opacity, no fades.
 
 **[Demo](https://chandlertee.github.io/hugo-theme-1bit/)**
 
 ![The demo site: a dithered gradient and a dithered film scan under a pixel-font header](images/screenshot.png)
 
-I built it as one piece of a small design system that uses the same colors, font and rules across the tools I theme. The [SugarCube theme](https://github.com/chandlertee/sugarcube-theme-1bit) for Twine came first.
+I built it as one piece of a small design system that uses the same colors and rules across the tools I theme. The [SugarCube theme](https://github.com/chandlertee/sugarcube-theme-1bit) for Twine came first.
 
 ## Features
 
 - **Light and dark.** Follows the reader's system setting. A toggle in the header switches between Auto, Dark and Light and remembers the choice, with no flash on load.
 - **Every image dithered at build time.** Markdown images and the `figure` shortcode go through Hugo's `images.Dither`, so photos come out in the two theme colors, drawn on the same pixel grid as the font. Can be turned off per page or site-wide.
 - **Covers and share cards, dithered too.** A post's cover shows above it and in lists, and the image people see when they share it is cropped to 1200×630 and dithered.
-- **Code highlighting without color.** Keywords are underlined, function names get a dotted underline, comments are drawn in dither, and highlighted lines are inverted. A copy button copies the code without its line numbers. Works whatever your `markup.highlight` settings are.
+- **Code highlighting without color.** Keywords are underlined, function names get a dotted underline, comments are drawn in dither, and highlighted lines are inverted. A copy button copies the code without its line numbers. File trees and box drawings in plain text blocks join up. Works whatever your `markup.highlight` settings are.
 - **GitHub-style alerts.** `> [!NOTE]`, `> [!TIP]`, `> [!IMPORTANT]`, `> [!WARNING]` and `> [!CAUTION]` render as boxes in the same line styles, and fold with `-` or `+`.
 - **Heading links and a table of contents.** Every heading gets a `#` link to itself. Set `toc = true` on a page for a contents box.
 - **Diagrams, math and video in two colors.** Mermaid diagrams follow the light/dark toggle, math renders to MathML at build time, and YouTube embeds load nothing until clicked.
-- **Search, an archive, and every taxonomy.** Pagefind search in the theme's colors, a by-year archive page, and categories or series shown alongside tags.
+- **Search, an archive, and every taxonomy.** Pagefind search in the theme's colors, a by-year archive page with a posts-per-month chart, a bar chart of tags, and categories or series shown alongside tags.
 - **Related posts, pagination, previous/next links, updated dates, RSS, 404.**
 - **SEO basics.** Meta description, canonical URL, per-page `noindex`, browser UI color for each mode, and Hugo's built-in Open Graph, Twitter card and schema templates. Google Analytics when you set an ID.
 - **Prints clean.** Dark text on paper whatever the reader's theme, without the menu and buttons, and with link addresses written out.
@@ -35,7 +35,7 @@ State is shown with line style and pattern instead of color:
 | destructive | double border |
 | partial, de-emphasized | dither |
 
-Monogram is a 16px-per-em pixel font, so text sizes are kept to multiples of 16px and every line is one font pixel wide. It has one weight and no italic, so **strong** text is inverted and *emphasis* gets a dotted underline.
+Unscii is a 16px-per-em pixel font, so text sizes are kept to multiples of 16px and every line is one font pixel wide. It has one weight and no italic, so **strong** text is inverted and *emphasis* gets a dotted underline.
 
 ## Install
 
@@ -72,8 +72,8 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
 [params.onebit]
   dither = true                # dither images at build time
   ditherMethod = "FloydSteinberg"
-  imageWidth = 768             # widest an image is shown, in CSS pixels
-  pixel = 2                    # CSS pixels per image pixel
+  imageWidth = 640             # widest an image is shown, in CSS pixels
+  pixel = 1                    # CSS pixels per image pixel (2 for chunkier images)
   headingAnchors = true        # a # link after each heading
   toc = false                  # contents box on every page (or toc = true per page)
   related = true               # up to three related posts under each post
@@ -112,7 +112,7 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
 
 ### Share images
 
-Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then `images` under `[params]` for the whole site. Images Hugo can process are cropped to 1200×630 and dithered, drawn with the same pixel size as images on the page. Set `ditherShareImages = false` to share the originals.
+Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then `images` under `[params]` for the whole site. Images Hugo can process are cropped to 1200×630 and dithered, drawn with 2px pixels so the dither survives being shown small. Set `ditherShareImages = false` to share the originals.
 
 ### Pages: archive and search
 
@@ -160,13 +160,16 @@ Every bit of interface text, from "Skip to content" to the theme toggle's labels
 
 ### Size
 
-The type is set at 32px. For smaller text, override the size in `assets/css/custom.css`, which the theme loads after its own stylesheet if it exists:
+The type is set at 16px in an 80-character column. For big, chunky text, override both in `assets/css/custom.css`, which the theme loads after its own stylesheet if it exists:
 
 ```css
-:root { --1bit-size: 16px; } /* keep it a multiple of 16 */
+:root {
+  --1bit-size: 32px;    /* keep it a multiple of 16 */
+  --1bit-measure: 48ch; /* 768px at this size */
+}
 ```
 
-Every border, dither and image pixel scales with it. Set `pixel = 1` to match images to 16px text.
+Borders and dither patterns scale with it. Images don't, so set `pixel = 2` and `imageWidth = 768` to match.
 
 ## Shortcodes
 
@@ -209,7 +212,7 @@ Search needs a full build and a Pagefind pass first: `hugo --themesDir ../.. && 
 ## Credits
 
 - [1bit Monitor Glow](https://lospec.com/palette-list/1bit-monitor-glow) palette by [Polyducks](https://lospec.com/polyducks), via Lospec.
-- [monogram](https://datagoblin.itch.io/monogram) by Vinicius Menezio, CC0. See [`assets/fonts/LICENSE.md`](assets/fonts/LICENSE.md).
+- [Unscii-16](https://viznut.fi/unscii/) by Viznut, public domain. I moved its baseline and straightened its curly quotes; see [`assets/fonts/LICENSE.md`](assets/fonts/LICENSE.md).
 - The demo photos are my own film scans.
 
 ## License

@@ -1,9 +1,13 @@
 {{ define "main" }}
   <h1>{{ .Title }}</h1>
   {{ .Content }}
-  <ul class="terms terms-index">
-    {{- range .Data.Terms.ByCount }}
-    <li><a href="{{ .Page.RelPermalink }}">#{{ .Page.LinkTitle }} <span>{{ .Count }}</span></a></li>
+  {{- $terms := .Data.Terms.ByCount }}
+  {{- $max := 1 }}
+  {{- range first 1 $terms }}{{ $max = .Count }}{{ end }}
+  {{- $hash := cond (eq .Data.Plural "tags") "#" "" }}
+  <ul class="terms-index">
+    {{- range $terms }}
+    <li><a href="{{ .Page.RelPermalink }}">{{ $hash }}{{ .Page.LinkTitle }}</a> <span aria-hidden="true">{{ partial "bar.html" (dict "n" .Count "max" $max "w" 16) }}</span> <span>{{ .Count }}</span></li>
     {{- end }}
   </ul>
 {{ end }}

@@ -9,6 +9,6 @@
 {{- end }}
 <p>
   {{- with site.Copyright }}{{ . | markdownify }}{{ else }}&copy; {{ now.Year }} {{ site.Title }}{{ end }}
-  {{- with site.Home.OutputFormats.Get "rss" }} / <a href="{{ .RelPermalink }}">{{ T "rss" }}</a>{{ end }}
-  / {{ T "theme" }}: <a href="https://github.com/chandlertee/hugo-theme-1bit">1-bit</a>
+  {{- with site.Home.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">{{ T "rss" }}</a>{{ end }}
+  · {{ T "theme" }}: <a href="https://github.com/chandlertee/hugo-theme-1bit">1-bit</a>
 </p>

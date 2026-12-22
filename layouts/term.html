@@ -1,5 +1,5 @@
 {{ define "main" }}
-  <h1>#{{ .Title }}</h1>
+  <h1>{{ if eq .Data.Plural "tags" }}#{{ end }}{{ .Title }}</h1>
   {{ .Content }}
   {{ $pager := .Paginate .Pages }}
   {{ partial "postlist.html" $pager.Pages }}

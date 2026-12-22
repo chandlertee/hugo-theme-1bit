@@ -8,8 +8,8 @@ are returned untouched.
 */}}
 {{- $img := .img }}
 {{- $o := site.Params.onebit }}
-{{- $px := or $o.pixel 2 }}
-{{- $max := or $o.imageWidth 768 }}
+{{- $px := or $o.pixel 1 }}
+{{- $max := or $o.imageWidth 640 }}
 {{- $method := or $o.ditherMethod "FloydSteinberg" }}
 {{- $out := dict "img" $img "width" $img.Width "height" $img.Height "dithered" false }}
 {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") $img.MediaType.SubType }}

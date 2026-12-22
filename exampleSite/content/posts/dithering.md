@@ -18,6 +18,6 @@ Photos come through the same way. These are my own film scans, in full color on 
 
 ![A soft, grainy self-portrait of me, bearded, in a cap](images/pentax-110.jpg)
 
-Each image pixel is drawn 2 CSS pixels wide, the same as one pixel of the font at 32px, and the browser is told not to smooth it. Change both with `imageWidth` and `pixel` under `[params.onebit]`.
+Each image pixel is drawn 1 CSS pixel wide, the same as one pixel of the font at 16px, and the browser is told not to smooth it. Set `pixel = 2` for a chunkier look. Change both with `imageWidth` and `pixel` under `[params.onebit]`.
 
 To keep a page's images in color, set `dither = false` in its front matter. To turn it off everywhere, set `dither = false` under `[params.onebit]`.

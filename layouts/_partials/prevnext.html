@@ -3,8 +3,8 @@
 {{- $older := .PrevInSection }}
 {{- if or $newer $older }}
 <nav class="prevnext" aria-label="{{ T "more_posts" }}">
-  {{- with $older }}<a href="{{ .RelPermalink }}" rel="prev"><span>&lt; {{ T "older" }}</span>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
-  {{- with $newer }}<a href="{{ .RelPermalink }}" rel="next"><span>{{ T "newer" }} &gt;</span>{{ .LinkTitle }}</a>{{ end }}
+  {{- with $older }}<a href="{{ .RelPermalink }}" rel="prev"><span><span aria-hidden="true">←</span> {{ T "older" }}</span>{{ .LinkTitle }}</a>{{ else }}<span></span>{{ end }}
+  {{- with $newer }}<a href="{{ .RelPermalink }}" rel="next"><span>{{ T "newer" }} <span aria-hidden="true">→</span></span>{{ .LinkTitle }}</a>{{ end }}
 </nav>
 {{- end }}
 {{- end }}

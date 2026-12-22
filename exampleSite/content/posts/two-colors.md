@@ -15,4 +15,12 @@ This theme uses four:
 - **double border:** destructive or irreversible
 - **dither:** partial, or de-emphasized. Comments in code, the horizontal rule, every image.
 
+The font brings three shades of its own, 25, 50 and 75%:
+
+```text
+░░░░░░░░ ▒▒▒▒▒▒▒▒ ▓▓▓▓▓▓▓▓ ████████
+```
+
+The theme uses them for the bars on the [tags page]({{< relref "/tags" >}}), and the stylesheet has matching patterns for bigger areas.
+
 No grays, no opacity and no fades, because each of those is a third color.

@@ -1,9 +1,12 @@
 {{- /* Always emit Chroma classes, so the two-color style in 1bit.css applies
        whatever the site's markup.highlight settings are. The copy button
-       stays hidden until 1bit.js finds a clipboard to copy to. */}}
+       stays hidden until 1bit.js finds a clipboard to copy to.
+       Plain text drawn with box or block characters gets a line height of 1,
+       so file trees and diagrams join up. */}}
 {{- $lang := or .Type "text" }}
 {{- $opts := merge .Options (dict "noClasses" false) }}
-<div class="code">
+{{- $art := and (eq $lang "text") (findRE `[\x{2500}-\x{259F}\x{1FB00}-\x{1FBFF}]` .Inner 1) }}
+<div class="code{{ if $art }} code-art{{ end }}">
   <div class="code-bar">
     {{- if ne $lang "text" }}<span class="code-lang">{{ $lang }}</span>{{ end -}}
     <button class="code-copy" type="button" hidden data-copied="{{ T "copied" }}">{{ T "copy" }}</button>

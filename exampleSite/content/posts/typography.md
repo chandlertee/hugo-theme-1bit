@@ -4,7 +4,7 @@ date = 2026-12-21T20:00:00-06:00
 tags = ["reference"]
 +++
 
-Every element Markdown can produce, in two colors. Monogram has one weight and no italic, so **strong** is inverted and *emphasis* is a dotted underline.
+Every element Markdown can produce, in two colors. Unscii has one weight and no italic, so **strong** is inverted and *emphasis* is a dotted underline.
 
 <!--more-->
 
