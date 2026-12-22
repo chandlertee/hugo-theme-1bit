@@ -1,0 +1,8 @@
+{{- /* Always emit Chroma classes, so the two-color style in 1bit.css applies
+       whatever the site's markup.highlight settings are. */}}
+{{- $lang := or .Type "text" }}
+{{- $opts := merge .Options (dict "noClasses" false) }}
+<div class="code">
+  {{- if ne $lang "text" }}<span class="code-lang">{{ $lang }}</span>{{ end }}
+  {{- transform.Highlight .Inner $lang $opts }}
+</div>
