@@ -1,0 +1,28 @@
+{{- /*
+Renders an <img>, dithered when the site and page allow it.
+
+@context {page} page
+@context {string} src     page resource, global asset, or URL
+@context {string} alt
+@context {string} title
+@context {bool}   dither  optional override
+*/}}
+{{- $page := .page }}
+{{- $dither := true }}
+{{- with site.Params.onebit }}{{ if isset . "dither" }}{{ $dither = .dither }}{{ end }}{{ end }}
+{{- if isset $page.Params "dither" }}{{ $dither = $page.Params.dither }}{{ end }}
+{{- if isset . "dither" }}{{ $dither = .dither }}{{ end }}
+{{- $u := urls.Parse .src }}
+{{- $res := "" }}
+{{- if not $u.IsAbs }}
+  {{- with $page.Resources.Get $u.Path }}{{ $res = . }}{{ else }}{{ with resources.Get $u.Path }}{{ $res = . }}{{ end }}{{ end }}
+{{- end }}
+{{- if and $res $dither }}
+  {{- with partial "dither.html" (dict "img" $res) }}
+<img class="{{ if .dithered }}dither{{ end }}" src="{{ .img.RelPermalink }}" width="{{ .width }}" height="{{ .height }}" alt="{{ $.alt }}"{{ with $.title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+  {{- end }}
+{{- else if $res }}
+<img src="{{ $res.RelPermalink }}"{{ with $res.Width }} width="{{ . }}" height="{{ $res.Height }}"{{ end }} alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else }}
+<img src="{{ .src }}" alt="{{ .alt }}"{{ with .title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end }}

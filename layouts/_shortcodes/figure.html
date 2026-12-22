@@ -1,0 +1,15 @@
+{{- /*
+Like Hugo's built-in figure, but dithered.
+
+{{< figure src="photo.jpg" alt="..." caption="..." link="..." dither=false >}}
+*/}}
+{{- $args := dict "page" .Page "src" (.Get "src") "alt" (or (.Get "alt") (.Get "caption") | plainify) "title" (.Get "title") }}
+{{- if isset .Params "dither" }}{{ $args = merge $args (dict "dither" (eq (printf "%v" (.Get "dither")) "true")) }}{{ end }}
+<figure{{ with .Get "class" }} class="{{ . }}"{{ end }}>
+  {{- with .Get "link" }}<a href="{{ . }}">{{ end }}
+  {{- partial "image.html" $args }}
+  {{- with .Get "link" }}</a>{{ end }}
+  {{- with .Get "caption" }}
+  <figcaption>{{ . | markdownify }}</figcaption>
+  {{- end }}
+</figure>

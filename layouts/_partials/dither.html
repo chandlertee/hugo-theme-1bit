@@ -1,0 +1,23 @@
+{{- /*
+Returns an image resource scaled and dithered to the two theme colors,
+plus the size to show it at. Formats it can't dither safely (SVG, GIF)
+are returned untouched.
+
+@context {resource} img
+@returns {dict} img, width, height, dithered
+*/}}
+{{- $img := .img }}
+{{- $o := site.Params.onebit }}
+{{- $px := or $o.pixel 2 }}
+{{- $max := or $o.imageWidth 768 }}
+{{- $method := or $o.ditherMethod "FloydSteinberg" }}
+{{- $out := dict "img" $img "width" $img.Width "height" $img.Height "dithered" false }}
+{{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") $img.MediaType.SubType }}
+  {{- $w := math.Min (div $max $px) $img.Width | int }}
+  {{- $small := $img.Resize (printf "%dx png" $w) }}
+  {{- $colors := slice "#222323" "#f0f6f0" }}
+  {{- $f := slice images.Grayscale (images.Dither (dict "colors" $colors "method" $method)) }}
+  {{- $d := $small | images.Filter $f }}
+  {{- $out = dict "img" $d "width" (mul $d.Width $px) "height" (mul $d.Height $px) "dithered" true }}
+{{- end }}
+{{- return $out }}
