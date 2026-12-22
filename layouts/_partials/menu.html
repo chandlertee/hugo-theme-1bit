@@ -1,0 +1,11 @@
+{{- $page := .page }}
+{{- with index site.Menus .menuID }}
+<nav aria-label="Main">
+  <ul>
+    {{- range . }}
+      {{- $current := or ($page.IsMenuCurrent .Menu .) ($page.HasMenuCurrent .Menu .) }}
+    <li><a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

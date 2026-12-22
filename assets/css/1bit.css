@@ -1,0 +1,635 @@
+/*!
+ * 1-bit: a two-color theme for Hugo
+ * https://github.com/chandlertee/hugo-theme-1bit
+ * MIT License · Chandler Thompson
+ * Font: monogram by Vinicius Menezio (CC0): https://datagoblin.itch.io/monogram
+ *
+ * Rules this theme keeps:
+ *   - Two colors. No grays, no opacity, no fades. State is shown with
+ *     inversion, line style (solid/dashed/double), and dithering.
+ *   - One "pixel" = --1bit-size / 16. Every stroke is a multiple of it,
+ *     so lines sit on the same grid as the font.
+ *   - Text sizes are whole multiples of 16px, so monogram stays crisp.
+ *
+ * Same tokens as the SugarCube theme:
+ * https://github.com/chandlertee/sugarcube-theme-1bit
+ */
+
+/* ------------------------------------------------------------------ *
+ * Tokens
+ * ------------------------------------------------------------------ */
+
+:root {
+  --1bit-dark: #222323;
+  --1bit-light: #f0f6f0;
+
+  --1bit-size: 32px; /* 16px multiples only: 16, 32, 48, 64 */
+  --1bit-px: calc(var(--1bit-size) / 16);
+  --1bit-font: "1bit-monogram", monospace;
+  --1bit-measure: 64ch;
+
+  /* Default: dark */
+  --bg: var(--1bit-dark);
+  --fg: var(--1bit-light);
+  color-scheme: dark;
+}
+
+/* Follow the OS unless the reader picked a theme (see 1bit.js) */
+@media (prefers-color-scheme: light) {
+  :root:not([data-1bit-theme="dark"]) {
+    --bg: var(--1bit-light);
+    --fg: var(--1bit-dark);
+    color-scheme: light;
+  }
+}
+:root[data-1bit-theme="light"] {
+  --bg: var(--1bit-light);
+  --fg: var(--1bit-dark);
+  color-scheme: light;
+}
+
+:root {
+  /* Dither patterns: 50% checkerboard and 25% sparse grid, one pixel per cell */
+  --1bit-dither-50: repeating-conic-gradient(var(--fg) 0 25%, var(--bg) 0 50%)
+    0 0 / calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 2);
+  --1bit-dither-25: conic-gradient(from 90deg at var(--1bit-px) var(--1bit-px), var(--bg) 75%, var(--fg) 0)
+    0 0 / calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 2);
+  --1bit-line: var(--1bit-px) solid var(--fg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Base
+ * ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--1bit-font);
+  font-size: var(--1bit-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  text-rendering: optimizeSpeed;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  padding: 1rem;
+  max-width: calc(var(--1bit-measure) + 2rem);
+  color: var(--fg);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+
+::selection {
+  color: var(--bg);
+  background: var(--fg);
+}
+
+:focus-visible {
+  outline: var(--1bit-px) dashed var(--fg);
+  outline-offset: var(--1bit-px);
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------------ *
+ * Type
+ * ------------------------------------------------------------------ */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: normal;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 1.5rem 0 0.5rem;
+}
+h1 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-top: 1rem;
+}
+h2 {
+  text-transform: uppercase;
+  border-bottom: var(--1bit-line);
+}
+h3 { text-transform: uppercase; }
+h4::before { content: "> "; }
+h5::before { content: ">> "; }
+h6::before { content: ">>> "; }
+
+p, ul, ol, dl, blockquote, pre, table, figure {
+  margin: 0 0 1rem;
+}
+
+/* monogram has one weight and no italic, so emphasis is drawn */
+strong, b {
+  font-weight: normal;
+  color: var(--bg);
+  background: var(--fg);
+  padding: 0 calc(var(--1bit-px) * 2);
+}
+em, i {
+  font-style: normal;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+del, s {
+  text-decoration-thickness: var(--1bit-px);
+}
+mark {
+  color: var(--fg);
+  background: var(--1bit-dither-25);
+}
+small, sub, sup {
+  font-size: 1rem;
+}
+abbr[title] {
+  text-decoration: underline dotted var(--1bit-px);
+}
+
+ul, ol {
+  padding-left: 2ch;
+}
+ol {
+  padding-left: 3ch;
+}
+ul { list-style: none; }
+ul > li::before {
+  content: "•";
+  display: inline-block;
+  width: 2ch;
+  margin-left: -2ch;
+}
+nav ul > li::before,
+ul.postlist > li::before,
+ul.terms > li::before {
+  content: none;
+}
+li > ul,
+li > ol {
+  margin: 0;
+}
+input[type="checkbox"] {
+  appearance: none;
+  width: 1ch;
+  height: 1ch;
+  margin: 0 0.5ch 0 0;
+  border: var(--1bit-line);
+  vertical-align: middle;
+}
+input[type="checkbox"]:checked {
+  background: var(--fg);
+}
+ul > li:has(> input[type="checkbox"])::before {
+  content: none;
+}
+
+dt { text-transform: uppercase; }
+dd { margin: 0 0 0.5rem 2ch; }
+
+blockquote {
+  margin-left: 0;
+  padding-left: 2ch;
+  box-shadow: inset calc(var(--1bit-px) * 2) 0 var(--fg);
+}
+
+hr {
+  height: calc(var(--1bit-px) * 2);
+  margin: 2rem 0;
+  border: 0;
+  background: var(--1bit-dither-50);
+}
+
+/* ------------------------------------------------------------------ *
+ * Links and buttons
+ * ------------------------------------------------------------------ */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+a:hover,
+a:focus-visible {
+  color: var(--bg);
+  background: var(--fg);
+  text-decoration: none;
+  outline: none;
+}
+
+.button,
+button {
+  display: inline-block;
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+  padding: 0 0.5ch;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover,
+button:hover,
+.button:focus-visible,
+button:focus-visible {
+  color: var(--bg);
+  background: var(--fg);
+}
+.button[aria-disabled="true"],
+button:disabled {
+  border-style: dashed;
+  cursor: default;
+}
+.button[aria-disabled="true"]:hover,
+button:disabled:hover {
+  color: var(--fg);
+  background: var(--bg);
+}
+
+.badge {
+  color: var(--bg);
+  background: var(--fg);
+  padding: 0 0.5ch;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ *
+ * Site chrome
+ * ------------------------------------------------------------------ */
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1ch;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: var(--1bit-line);
+}
+.site-title {
+  color: var(--bg);
+  background: var(--fg);
+  padding: 0 0.5ch;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.site-title:hover,
+.site-title:focus-visible {
+  color: var(--fg);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
+}
+.site-header nav {
+  flex: 1;
+}
+.site-header nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1ch;
+  margin: 0;
+  padding: 0;
+}
+.site-header nav a {
+  display: inline-block;
+  padding: 0 0.5ch;
+  text-decoration: none;
+}
+.site-header nav a[aria-current] {
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
+}
+.site-header nav a[aria-current]:hover {
+  box-shadow: none;
+}
+.theme-toggle {
+  margin-left: auto;
+}
+
+.site-footer {
+  margin-top: 2rem;
+  padding-top: 0.5rem;
+  border-top: var(--1bit-line);
+}
+.site-footer p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Lists of posts, meta, terms, paging
+ * ------------------------------------------------------------------ */
+
+.postlist {
+  padding: 0;
+  margin: 0;
+}
+.postlist > li {
+  margin-bottom: 1.5rem;
+}
+.postlist h2 {
+  margin: 0;
+  text-transform: none;
+  border: 0;
+}
+.postlist .meta {
+  margin-bottom: 0.5rem;
+}
+.postlist .summary > :last-child {
+  margin-bottom: 0;
+}
+
+.meta {
+  margin: 0 0 1rem;
+}
+
+.terms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1ch;
+  padding: 0;
+}
+.terms-index span::before { content: "("; }
+.terms-index span::after { content: ")"; }
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1ch;
+  margin-top: 2rem;
+}
+
+.prevnext {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1ch;
+  margin-top: 2rem;
+}
+.prevnext a {
+  display: block;
+  padding: 0 0.5ch;
+  border: var(--1bit-line);
+  text-decoration: none;
+}
+.prevnext a[rel="next"] {
+  grid-column: 2;
+  text-align: right;
+}
+.prevnext span {
+  display: block;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ *
+ * Tables
+ * ------------------------------------------------------------------ */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  display: block;
+  overflow-x: auto;
+}
+th, td {
+  padding: 0 1ch;
+  text-align: left;
+  border: var(--1bit-line);
+}
+th {
+  font-weight: normal;
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
+}
+
+/* ------------------------------------------------------------------ *
+ * Images
+ * Images dithered by the theme are scaled up by whole pixels and must
+ * not be smoothed, or the dither turns into a gray.
+ * ------------------------------------------------------------------ */
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+img.dither {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+p > img:only-child {
+  display: block;
+}
+figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+figure img {
+  display: block;
+  border: var(--1bit-line);
+}
+figcaption {
+  padding: 0 0.5ch;
+  color: var(--bg);
+  background: var(--fg);
+}
+figcaption p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Forms (for sites that add a search or contact form)
+ * ------------------------------------------------------------------ */
+
+input, select, textarea {
+  font: inherit;
+  color: var(--fg);
+  background: var(--bg);
+  border: var(--1bit-line);
+  border-radius: 0;
+  padding: 0 0.5ch;
+  max-width: 100%;
+}
+input:disabled, select:disabled, textarea:disabled {
+  border-style: dashed;
+}
+::placeholder {
+  color: var(--fg);
+  opacity: 1;
+  text-decoration: underline dotted var(--1bit-px);
+}
+
+/* ------------------------------------------------------------------ *
+ * Notice shortcode
+ * ------------------------------------------------------------------ */
+
+.notice {
+  margin: 0 0 1rem;
+  padding: 0 1ch;
+  border: var(--1bit-line);
+}
+.notice-warning {
+  border: calc(var(--1bit-px) * 3) double var(--fg);
+}
+.notice-aside {
+  border-style: dashed;
+}
+.notice-label {
+  display: inline-block;
+  margin: 0 0 0.5rem -1ch;
+  padding: 0 0.5ch 0 1ch;
+  color: var(--bg);
+  background: var(--fg);
+  text-transform: uppercase;
+}
+.notice > :last-child {
+  margin-bottom: 0.5rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Code
+ * Syntax is shown with line style, not color: keywords underlined,
+ * comments dithered (partial = de-emphasized), errors wavy,
+ * highlighted lines inverted.
+ * ------------------------------------------------------------------ */
+
+code, kbd, samp, pre {
+  font-family: inherit;
+  font-size: 1rem;
+}
+:not(pre) > code {
+  padding: 0 calc(var(--1bit-px) * 2);
+  box-shadow: inset 0 0 0 var(--1bit-px) var(--fg);
+}
+kbd {
+  padding: 0 calc(var(--1bit-px) * 2);
+  border: var(--1bit-line);
+  border-bottom-width: calc(var(--1bit-px) * 3);
+}
+
+.code {
+  position: relative;
+  margin: 0 0 1rem;
+  border: var(--1bit-line);
+}
+.code-lang {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0 0.5ch;
+  color: var(--bg);
+  background: var(--fg);
+}
+pre {
+  margin: 0;
+  padding: 0 1ch;
+  overflow-x: auto;
+  line-height: 1.25;
+  tab-size: 2;
+}
+.code pre {
+  background: var(--bg) !important;
+  color: var(--fg) !important;
+}
+.code-lang + .chroma {
+  padding-top: 1.25em;
+}
+
+/* line numbers */
+.chroma .lntable { border-spacing: 0; width: auto; display: table; margin: 0; overflow: visible; }
+.chroma .lntd { padding: 0; border: 0; vertical-align: top; }
+.chroma .lntd:first-child pre { padding-right: 1ch; }
+.chroma .lntd:first-child { border-right: var(--1bit-px) dashed var(--fg); }
+.chroma .ln,
+.chroma .lnt { margin-right: 1ch; }
+
+/* highlighted lines */
+.chroma .hl {
+  display: block;
+  color: var(--bg);
+  background: var(--fg);
+}
+
+/* keywords */
+.chroma .k, .chroma .kc, .chroma .kd, .chroma .kn,
+.chroma .kp, .chroma .kr, .chroma .kt, .chroma .nt,
+.chroma .ow {
+  text-decoration: underline;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+
+/* function and class names */
+.chroma .nf, .chroma .fm, .chroma .nc, .chroma .nd {
+  text-decoration: underline dotted;
+  text-decoration-thickness: var(--1bit-px);
+  text-underline-offset: calc(var(--1bit-px) * 2);
+}
+
+/* comments: dithered text */
+.chroma .c, .chroma .ch, .chroma .cm, .chroma .c1,
+.chroma .cs, .chroma .cp, .chroma .cpf {
+  color: transparent;
+  background: var(--1bit-dither-50);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.chroma .hl .c, .chroma .hl .c1, .chroma .hl .cm {
+  color: var(--bg);
+  background: none;
+}
+
+/* errors and diffs */
+.chroma .err {
+  text-decoration: underline wavy;
+  text-decoration-thickness: var(--1bit-px);
+}
+.chroma .gd { text-decoration: line-through; text-decoration-thickness: var(--1bit-px); }
+.chroma .gi { text-decoration: underline; text-decoration-thickness: var(--1bit-px); }
+.chroma .gh, .chroma .gu { text-transform: uppercase; }
+
+/* ------------------------------------------------------------------ *
+ * Narrow screens: title and toggle on one row, menu under them,
+ * smaller page titles (48px keeps to the 16px grid).
+ * ------------------------------------------------------------------ */
+
+@media (max-width: 40rem) {
+  body {
+    padding: 0.5rem;
+  }
+  .site-header nav {
+    order: 3;
+    flex-basis: 100%;
+    margin-top: 0.25rem;
+  }
+  .site-header nav ul {
+    margin-left: -0.5ch;
+  }
+  h1 {
+    font-size: 1.5rem;
+  }
+  .prevnext {
+    grid-template-columns: 1fr;
+  }
+  .prevnext a[rel="next"] {
+    grid-column: 1;
+  }
+}

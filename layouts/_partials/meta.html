@@ -1,0 +1,5 @@
+<p class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">{{ .Date.Format "2006-01-02" }}</time>
+  {{- if .IsPage }} / {{ .ReadingTime }} min{{ end }}
+  {{- if .Draft }} / <span class="badge">draft</span>{{ end }}
+</p>

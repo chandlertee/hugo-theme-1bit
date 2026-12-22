@@ -1,0 +1,5 @@
+{{- with resources.Get "js/1bit.js" }}
+  {{- with . | js.Build (dict "minify" (not hugo.IsDevelopment)) | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+  {{- end }}
+{{- end }}

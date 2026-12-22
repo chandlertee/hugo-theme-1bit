@@ -1,0 +1,7 @@
+{{- with .page.GetTerms .taxonomy }}
+<ul class="terms" aria-label="{{ (index . 0).Parent.LinkTitle }}">
+  {{- range . }}
+  <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

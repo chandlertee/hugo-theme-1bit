@@ -1,23 +1,18 @@
-baseURL = 'https://example.org/'
-languageCode = 'en-US'
-title = 'My New Hugo Site'
+# Theme defaults. Anything here can be overridden in the site's own config.
 
-[[menus.main]]
-name = 'Home'
-pageRef = '/'
-weight = 10
+[module.hugoVersion]
+  extended = false
+  min = "0.146.0"
 
-[[menus.main]]
-name = 'Posts'
-pageRef = '/posts'
-weight = 20
-
-[[menus.main]]
-name = 'Tags'
-pageRef = '/tags'
-weight = 30
-
-[module]
-  [module.hugoVersion]
-    extended = false
-    min = "0.116.0"
+[params.onebit]
+  # Dither every Markdown image (and {{< figure >}}) to the two theme colors
+  # at build time. Turn off per page with `dither: false` in front matter.
+  dither = true
+  # Any images.Dither method. FloydSteinberg keeps the most tone;
+  # Atkinson is the early-Mac look but clips shadows and highlights.
+  ditherMethod = "FloydSteinberg"
+  # Widest an image is shown, in CSS pixels.
+  imageWidth = 768
+  # Size of one image pixel in CSS pixels. 2 matches the font at 32px,
+  # where each pixel of a glyph is 2px.
+  pixel = 2

@@ -1,0 +1,7 @@
+{{ define "main" }}
+  {{ with .Content }}<div class="intro">{{ . }}</div>{{ end }}
+  {{ $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+  {{ $pager := .Paginate $pages }}
+  {{ partial "postlist.html" $pager.Pages }}
+  {{ partial "pager.html" $pager }}
+{{ end }}

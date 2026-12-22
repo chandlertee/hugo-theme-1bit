@@ -1,0 +1,15 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ printf "%s / %s" .Title site.Title }}{{ end }}</title>
+{{- /* Apply a saved theme choice before first paint, so there's no flash. */}}
+<script>try{var t=localStorage.getItem("1bit-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-1bit-theme",t)}catch(e){}</script>
+{{- with resources.Get "fonts/monogram-extended.woff2" }}
+<link rel="preload" href="{{ .RelPermalink }}" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"1bit-monogram";src:url("{{ .RelPermalink }}") format("woff2");font-display:block}</style>
+{{- end }}
+{{ partialCached "head/css.html" . }}
+{{ partialCached "head/js.html" . }}
+{{- partial "head/seo.html" . }}
+{{- with site.Params.favicon }}
+<link rel="icon" href="{{ . | relURL }}">
+{{- end }}

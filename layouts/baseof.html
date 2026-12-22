@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+<html lang="{{ site.Language.Lang }}">
 <head>
   {{ partial "head.html" . }}
 </head>
 <body>
-  <header>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
     {{ partial "header.html" . }}
   </header>
-  <main>
+  <main id="main">
     {{ block "main" . }}{{ end }}
   </main>
-  <footer>
+  <footer class="site-footer">
     {{ partial "footer.html" . }}
   </footer>
 </body>
