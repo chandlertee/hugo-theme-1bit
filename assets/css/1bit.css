@@ -407,10 +407,24 @@ button:disabled:hover {
   padding: 0;
   margin: 0;
 }
-.postlist > li {
+/* Post titles are as big as the page's, so a line sets the page's apart */
+h1:has(~ .postlist) {
   margin-bottom: 1.5rem;
+  border-bottom: var(--1bit-line);
+}
+.postlist > li {
+  margin-bottom: 3rem;
+}
+.postlist > li:last-child {
+  margin-bottom: 0;
+}
+/* Closer to its own title than to the post above */
+.postlist .cover {
+  margin-bottom: 0.5rem;
 }
 .postlist h2 {
+  font-size: 2rem;
+  line-height: 1.25;
   margin: 0;
   text-transform: none;
   border: 0;
@@ -450,12 +464,16 @@ button:disabled:hover {
   justify-self: start;
 }
 
+.intro {
+  margin-bottom: 2rem;
+}
+
 .pager {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1ch;
-  margin-top: 2rem;
+  margin-top: 3rem;
 }
 
 .prevnext {
@@ -961,8 +979,13 @@ math {
   font-weight: normal !important; /* fake bold fills in an 8 until it reads as 0 */
   opacity: 1 !important;
 }
-.search ::before {
-  opacity: 1 !important; /* the magnifier */
+.search ::before,
+.search ::placeholder {
+  opacity: 1 !important; /* the magnifier and "Search" */
+}
+/* Pagefind hides Clear with opacity until there's something to clear */
+.search .pagefind-ui__suppressed {
+  visibility: hidden;
 }
 .search mark {
   color: var(--bg) !important;

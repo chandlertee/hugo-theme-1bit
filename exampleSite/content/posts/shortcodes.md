@@ -10,7 +10,7 @@ Two shortcodes: a dithered `figure`, and a `notice` box whose border style follo
 
 ## figure
 
-Same arguments as Hugo's built-in one, plus `dither`:
+Same arguments as Hugo's built-in one, minus `width` and `height`, plus `dither`:
 
 {{< figure src="images/east-end.jpg" alt="A panoramic film frame of a building with EASTEND signage" caption="A caption sits in an inverted bar under the image." >}}
 
