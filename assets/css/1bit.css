@@ -481,6 +481,37 @@ input:disabled, select:disabled, textarea:disabled {
  * Notice shortcode
  * ------------------------------------------------------------------ */
 
+/* Hugo's built-in {{< details >}} shortcode, and raw <details> */
+details {
+  border: var(--1bit-line);
+  padding: 0 1ch;
+  margin: 1rem 0;
+}
+details > summary {
+  cursor: pointer;
+  list-style: none;
+  margin: 0 -1ch;
+  padding: 0 1ch;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::before {
+  content: "+ ";
+}
+details[open] > summary::before {
+  content: "- ";
+}
+details > summary:hover,
+details > summary:focus-visible,
+details[open] > summary {
+  background: var(--fg);
+  color: var(--bg);
+}
+details[open] > summary {
+  margin-bottom: 1rem;
+}
+
 .notice {
   margin: 0 0 1rem;
   padding: 0 1ch;

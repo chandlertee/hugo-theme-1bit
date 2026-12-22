@@ -29,3 +29,11 @@ A warning has a double border, the same one the theme uses for anything destruct
 {{< notice aside "By the way" >}}
 An aside has a dashed border, for things you can skip.
 {{< /notice >}}
+
+## details
+
+Hugo's built-in `details` shortcode needs no theme code. The summary inverts when it's open:
+
+{{< details summary="Why monogram?" >}}
+It's a pixel font drawn on a grid small enough that every stroke can be one pixel wide at 32px, and it's CC0.
+{{< /details >}}

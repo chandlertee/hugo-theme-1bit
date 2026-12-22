@@ -2,7 +2,9 @@
 <article>
   <header>
     <h1>{{ .Title }}</h1>
+    {{- if not .Date.IsZero }}
     {{ partial "meta.html" . }}
+    {{- end }}
   </header>
   {{ .Content }}
   {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}
