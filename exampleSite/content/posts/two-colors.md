@@ -1,0 +1,18 @@
++++
+title = "Why two colors"
+date = 2026-12-09T19:00:00-06:00
+tags = ["notes"]
++++
+
+Most themes say things with color: blue for links, red for danger, gray for disabled. Take color away and you need another way to say the same things.
+
+<!--more-->
+
+This theme uses four:
+
+- **inverted:** on, current, or hovered
+- **dashed border:** disabled. Look at the pager at the bottom of the first page of posts.
+- **double border:** destructive or irreversible
+- **dither:** partial, or de-emphasized. Comments in code, the horizontal rule, every image.
+
+No grays, no opacity and no fades, because each of those is a third color.

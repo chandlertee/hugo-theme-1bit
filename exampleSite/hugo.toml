@@ -1,0 +1,36 @@
+baseURL = "https://chandlertee.github.io/hugo-theme-1bit/"
+locale = "en-US"
+title = "1-bit"
+theme = "hugo-theme-1bit"
+themesDir = "../.."
+copyright = "Demo content © Chandler Thompson"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 5
+
+[params]
+  description = "A two-color Hugo theme: #222323, #f0f6f0, a pixel font, and every image dithered at build time."
+  mainSections = ["posts"]
+  favicon = "favicon.png"
+
+[taxonomies]
+  tag = "tags"
+
+[[menus.main]]
+  name = "Posts"
+  pageRef = "/posts"
+  weight = 10
+[[menus.main]]
+  name = "Tags"
+  pageRef = "/tags"
+  weight = 20
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 30
+
+[markup.goldmark.renderer]
+  unsafe = false
+[markup.goldmark.parser.attribute]
+  block = true
