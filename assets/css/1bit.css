@@ -193,9 +193,13 @@ em, i {
 del, s {
   text-decoration-thickness: var(--1bit-px);
 }
+/* A dithered frame: letters this size can't be read on top of a dither */
 mark {
   color: var(--fg);
-  background: var(--1bit-dither-25);
+  background:
+    linear-gradient(var(--bg) 0 0) center / calc(100% - var(--1bit-px) * 6) calc(100% - var(--1bit-px) * 4) no-repeat,
+    var(--1bit-dither-50);
+  padding: calc(var(--1bit-px) * 2) calc(var(--1bit-px) * 5);
 }
 small, sub, sup {
   font-size: 1rem;
@@ -1017,6 +1021,7 @@ math {
   visibility: hidden;
 }
 .search mark {
+  padding: 0;
   color: var(--bg) !important;
   background: var(--fg) !important;
 }
