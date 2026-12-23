@@ -113,6 +113,7 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
 | `images` | Share images, if there's no cover. |
 | `toc` | `true` for a contents box. |
 | `related` | `false` to hide related posts. |
+| `prevNext` | `false` to hide the older/newer links. |
 | `viewSource` | `false` to hide the "View source" link. |
 | `dither` | `false` to keep this page's images in color. |
 | `lastmod` | Shown as "updated" when it's a later day than `date`. Or set `enableGitInfo = true` in the site config. |
@@ -238,6 +239,10 @@ hugo server --themesDir ../..
 ```
 
 Search needs a full build and a Pagefind pass first: `hugo --themesDir ../.. && npx -y pagefind --site public`, then serve `public/`.
+
+## Questions and changes
+
+Found a bug, or want something the theme doesn't do? [Open an issue](https://github.com/chandlertee/hugo-theme-1bit/issues). Pull requests and translations are welcome too; see [CONTRIBUTING.md](https://github.com/chandlertee/hugo-theme-1bit/blob/main/CONTRIBUTING.md).
 
 ## Credits
 
