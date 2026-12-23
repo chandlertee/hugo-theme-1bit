@@ -346,7 +346,6 @@ button:disabled:hover {
   background: var(--fg);
   padding: 0 0.5ch;
   text-decoration: none;
-  text-transform: uppercase;
 }
 .site-title:hover,
 .site-title:focus-visible {
