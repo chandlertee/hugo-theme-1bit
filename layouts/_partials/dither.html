@@ -3,21 +3,40 @@ Returns an image resource scaled and dithered to the two theme colors,
 plus the size to show it at. Formats it can't dither safely (SVG, GIF)
 are returned untouched.
 
+Dithered pixels only stay even at whole multiples, so a narrow screen can't
+shrink the big one. sources holds smaller versions, one per common column
+width, each with the widest screen it's for.
+
 @context {resource} img
-@returns {dict} img, width, height, dithered
+@returns {dict} img, width, height, dithered, sources
 */}}
 {{- $img := .img }}
 {{- $o := site.Params.onebit }}
 {{- $px := or $o.pixel 1 }}
 {{- $max := or $o.imageWidth 640 }}
 {{- $method := or $o.ditherMethod "FloydSteinberg" }}
-{{- $out := dict "img" $img "width" $img.Width "height" $img.Height "dithered" false }}
+{{- $out := dict "img" $img "width" $img.Width "height" $img.Height "dithered" false "sources" slice }}
 {{- if in (slice "jpeg" "png" "webp" "tiff" "bmp") $img.MediaType.SubType }}
   {{- $w := math.Min (div $max $px) $img.Width | int }}
   {{- $small := $img.Resize (printf "%dx png" $w) }}
   {{- $colors := slice "#222323" "#f0f6f0" }}
   {{- $f := slice images.Grayscale (images.Dither (dict "colors" $colors "method" $method)) }}
   {{- $d := $small | images.Filter $f }}
-  {{- $out = dict "img" $d "width" (mul $d.Width $px) "height" (mul $d.Height $px) "dithered" true }}
+  {{- $full := mul $d.Width $px }}
+  {{- /* The column on phones 320, 360, 375, 390, 412 and 430 wide, then a few
+         steps up to a full column. */}}
+  {{- $widths := slice }}
+  {{- range slice 304 344 359 374 396 414 480 560 600 }}
+    {{- if lt . $full }}{{ $widths = $widths | append . }}{{ end }}
+  {{- end }}
+  {{- $sources := slice }}
+  {{- range $i, $width := $widths }}
+    {{- $next := or (index $widths (add $i 1)) $full }}
+    {{- /* Page margins: 8px a side up to 640px wide, 16px past that. */}}
+    {{- $margins := cond (le $next 624) 16 32 }}
+    {{- $s := $img.Resize (printf "%dx png" (int (div $width $px))) | images.Filter $f }}
+    {{- $sources = $sources | append (dict "img" $s "width" (mul $s.Width $px) "height" (mul $s.Height $px) "max" (sub (add $next $margins) 1)) }}
+  {{- end }}
+  {{- $out = dict "img" $d "width" $full "height" (mul $d.Height $px) "dithered" true "sources" $sources }}
 {{- end }}
 {{- return $out }}

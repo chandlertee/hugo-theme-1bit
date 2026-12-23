@@ -1,6 +1,7 @@
 {{- /*
-Returns a 1200x630 share image with a title drawn in the theme's font, or
-nothing if the title has letters the font doesn't.
+Returns a 1200x630 share image with a title and the site's name drawn in the
+theme's font, or nothing if the title has letters the font doesn't. The name
+is left off when titleCardSiteName = false, or when the font can't draw it.
 Text is wrapped here, one images.Text per line, so lines break the same way
 in every Hugo version. Sizes are multiples of 16, so letters stay two-color.
 
@@ -9,8 +10,12 @@ in every Hugo version. Sizes are multiples of 16, so letters stay two-color.
 {{- $out := "" }}
 {{- /* truncate can return HTML, and images.Text only takes strings. */}}
 {{- $title := . | plainify | truncate 130 | htmlUnescape | string }}
+{{- $site := site.Title | truncate 44 | htmlUnescape | string }}
+{{- with site.Params.onebit }}{{ if isset . "titlecardsitename" }}{{ if not .titlecardsitename }}{{ $site = "" }}{{ end }}{{ end }}{{ end }}
 {{- /* Latin, Greek, Cyrillic, punctuation, arrows, boxes and blocks */}}
-{{- $missing := findRE `[^\x{20}-\x{17F}\x{370}-\x{3FF}\x{400}-\x{45F}\x{2010}-\x{2026}\x{2190}-\x{2193}\x{2500}-\x{25A0}]` $title 1 }}
+{{- $unknown := `[^\x{20}-\x{17F}\x{370}-\x{3FF}\x{400}-\x{45F}\x{2010}-\x{2026}\x{2190}-\x{2193}\x{2500}-\x{25A0}]` }}
+{{- $missing := findRE $unknown $title 1 }}
+{{- if findRE $unknown $site 1 }}{{ $site = "" }}{{ end }}
 {{- $base := resources.Get "images/1bit-card.png" }}
 {{- $font := resources.Get "fonts/unscii-16.ttf" }}
 {{- if and $title (not $missing) $base $font }}
@@ -38,6 +43,9 @@ in every Hugo version. Sizes are multiples of 16, so letters stay two-color.
   {{- $f := slice }}
   {{- range $i, $line := $lines }}
     {{- $f = $f | append (images.Text $line (dict "color" "#f0f6f0" "size" $size "x" 64 "y" (add 48 (mul $i $size)) "font" $font)) }}
+  {{- end }}
+  {{- with $site }}
+    {{- $f = $f | append (images.Text . (dict "color" "#222323" "size" 48 "x" 64 "y" 564 "font" $font)) }}
   {{- end }}
   {{- $out = $base | images.Filter $f }}
 {{- end }}

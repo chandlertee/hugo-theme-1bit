@@ -54,6 +54,9 @@ jobs:
           test -f pagefind/pagefind-ui.js
           # A post with no cover shares a card drawn from its title.
           grep -Eq 'og:image"? content="?[^" >]*1bit-card_hu_[^" >]*\.png' posts/search/index.html
+          # Phone-sized dithers, and a post's place in its series.
+          grep -q '<picture>' posts/covers/index.html
+          grep -q 'Part 2 of' posts/covers/index.html
       - name: Check a two-language site
         run: |
           mkdir -p /tmp/multi/content /tmp/multi/themes

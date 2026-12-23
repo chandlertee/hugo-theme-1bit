@@ -5,6 +5,7 @@ theme = "hugo-theme-1bit"
 themesDir = "../.."
 copyright = "Demo content © Chandler Thompson"
 enableRobotsTXT = true
+capitalizeListTitles = false   # keep tag and series names as typed
 
 [pagination]
   pagerSize = 5

@@ -1,7 +1,12 @@
 {{ define "main" }}
   <h1>{{ if eq .Data.Plural "tags" }}#{{ end }}{{ .Title }}</h1>
   {{ .Content }}
+  {{- /* A series reads in order: part one first, all on one page. */}}
+  {{ if eq .Data.Plural "series" }}
+  {{ partial "postlist.html" .Pages.ByDate }}
+  {{ else }}
   {{ $pager := .Paginate .Pages }}
   {{ partial "postlist.html" $pager.Pages }}
   {{ partial "pager.html" $pager }}
+  {{ end }}
 {{ end }}

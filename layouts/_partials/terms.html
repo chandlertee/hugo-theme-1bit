@@ -1,5 +1,6 @@
 {{- /* Every taxonomy the site defines, one row each. Tags read as #tag;
-       any other taxonomy gets its name as a label: "Series: Building 1-bit". */}}
+       any other taxonomy gets its name as a label: "Series: Building 1-bit".
+       A series also says which part this is, counted by date. */}}
 {{- $page := . }}
 {{- range $plural, $_ := site.Taxonomies }}
   {{- with $page.GetTerms $plural }}
@@ -8,8 +9,11 @@
     {{- if ne $plural "tags" }}
   <li class="terms-label">{{ $tax.LinkTitle }}:</li>
     {{- end }}
-    {{- range . }}
-  <li><a href="{{ .RelPermalink }}">{{ if eq $plural "tags" }}#{{ end }}{{ .LinkTitle }}</a></li>
+    {{- range $term := . }}
+  <li><a href="{{ .RelPermalink }}">{{ if eq $plural "tags" }}#{{ end }}{{ .LinkTitle }}</a>
+      {{- if and (eq $plural "series") (gt (len .Pages) 1) }}
+        {{- range $i, $p := .Pages.ByDate }}{{ if eq $p.RelPermalink $page.RelPermalink }} · {{ T "part_of" (dict "Part" (add $i 1) "Total" (len $term.Pages)) }}{{ end }}{{ end }}
+      {{- end }}</li>
     {{- end }}
 </ul>
   {{- end }}

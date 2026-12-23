@@ -71,6 +71,9 @@ other = "Copy"
 [copied]
 other = "Copied"
 
+[part_of]
+other = "Part {{ .Part }} of {{ .Total }}"
+
 [updated]
 other = "updated"
 [view_source]

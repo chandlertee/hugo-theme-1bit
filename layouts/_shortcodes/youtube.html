@@ -14,7 +14,7 @@ youtube-nocookie.com player on click.
 {{- with $start }}{{ $watch = printf "%s&t=%ss" $watch . }}{{ end }}
 {{- $img := "" }}
 {{- with try (resources.GetRemote (printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id)) }}
-  {{- with .Err }}{{ warnf "1-bit: no thumbnail for YouTube video %s: %s" $id . }}{{ else }}{{ with .Value }}{{ $img = .Crop "480x270 Center" }}{{ end }}{{ end }}
+  {{- with .Err }}{{ warnf "1-bit: no thumbnail for YouTube video %s: %s" $id . }}{{ else }}{{ with .Value }}{{ $img = (.Crop "480x270 Center").Resize (printf "%dx" (int (or site.Params.onebit.imageWidth 640))) }}{{ end }}{{ end }}
 {{- end }}
 <div class="video" data-youtube="{{ $id }}"{{ with $start }} data-start="{{ . }}"{{ end }} data-title="{{ $title }}">
   <a class="video-play" href="{{ $watch }}">

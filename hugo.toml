@@ -32,6 +32,8 @@
   ditherShareImages = true
   # Draw a share image from the title of pages that don't have an image.
   titleCards = true
+  # Put the site's title at the bottom of those cards.
+  titleCardSiteName = true
   # A link from each page to its source, e.g.
   # "https://github.com/you/site/blob/main/content". Off when empty.
   sourceURL = ""

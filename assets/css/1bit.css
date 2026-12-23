@@ -110,9 +110,10 @@ body {
   background: var(--fg);
 }
 
+/* Focus is a thicker line. Dashed would read as deactivated. */
 :focus-visible {
-  outline: var(--1bit-px) dashed var(--fg);
-  outline-offset: var(--1bit-px);
+  outline: calc(var(--1bit-px) * 2) solid var(--fg);
+  outline-offset: 0;
 }
 
 .skip {
@@ -468,6 +469,14 @@ h1:has(~ .postlist) {
   margin-bottom: 2rem;
 }
 
+/* Series, tags and source, one line each */
+.post-end {
+  margin-top: 2rem;
+}
+.post-end > * {
+  margin: 0;
+}
+
 .pager {
   display: flex;
   align-items: center;
@@ -535,16 +544,23 @@ img.dither {
   image-rendering: crisp-edges;
   image-rendering: pixelated;
 }
-p > img:only-child {
+picture {
+  display: contents;
+}
+p > img:only-child,
+p > picture:only-child > img {
   display: block;
 }
 figure {
   margin-left: 0;
   margin-right: 0;
 }
+/* Drawn over the image's edge: a border would shrink it by two pixels and
+   break up the dither. */
 figure img {
   display: block;
-  border: var(--1bit-line);
+  outline: var(--1bit-line);
+  outline-offset: calc(var(--1bit-px) * -1);
 }
 figcaption {
   padding: 0 0.5ch;
@@ -746,11 +762,11 @@ pre {
   text-underline-offset: calc(var(--1bit-px) * 2);
 }
 
-/* comments: dithered text */
+/* comments: dithered text, dense enough to read in light mode too */
 .chroma .c, .chroma .ch, .chroma .cm, .chroma .c1,
 .chroma .cs, .chroma .cp, .chroma .cpf {
   color: transparent;
-  background: var(--1bit-dither-50);
+  background: var(--1bit-dither-75);
   -webkit-background-clip: text;
   background-clip: text;
 }
@@ -857,6 +873,17 @@ ul.archive > li::before {
     grid-column: 1;
   }
 }
+/* Dithered images come in set widths here, so the caption follows them */
+@media (max-width: 671px) {
+  figure:has(> picture, > a > picture) {
+    width: fit-content;
+    max-width: 100%;
+  }
+  figure:has(> picture, > a > picture) > figcaption {
+    width: 0;
+    min-width: 100%;
+  }
+}
 
 /* ------------------------------------------------------------------ *
  * Video (click-to-play youtube shortcode)
@@ -865,8 +892,14 @@ ul.archive > li::before {
 .video {
   position: relative;
   margin: 0 0 1rem;
-  border: var(--1bit-line);
+  outline: var(--1bit-line);
+  outline-offset: calc(var(--1bit-px) * -1);
   aspect-ratio: 16 / 9;
+}
+.video:has(img) {
+  width: fit-content;
+  max-width: 100%;
+  aspect-ratio: auto;
 }
 .video-play {
   display: block;
@@ -879,9 +912,6 @@ a.video-play:focus-visible {
 }
 .video img {
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 .video-label {
   position: absolute;
@@ -996,7 +1026,24 @@ math {
   box-shadow: none !important;
 }
 .search input:focus-visible {
-  border-style: dashed !important;
+  box-shadow: inset 0 0 0 calc(var(--1bit-px) * 2) var(--fg) !important;
+}
+/* Result titles match the post lists; headings inside a post stay small. */
+.search .pagefind-ui__result-link {
+  text-decoration: underline !important;
+}
+.search .pagefind-ui__result-link:hover,
+.search .pagefind-ui__result-link:focus-visible {
+  text-decoration: none !important;
+}
+.search .pagefind-ui__result-inner > .pagefind-ui__result-title,
+.search .pagefind-ui__result-inner > .pagefind-ui__result-title * {
+  font-size: 2rem !important;
+  line-height: 1.25 !important;
+}
+.search .pagefind-ui__result-nested .pagefind-ui__result-link::before {
+  content: "> " !important; /* its own arrow isn't in the font */
+  position: static !important;
 }
 
 /* ------------------------------------------------------------------ *

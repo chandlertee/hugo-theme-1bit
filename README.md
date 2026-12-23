@@ -33,7 +33,8 @@ State is shown with line style and pattern instead of color:
 | Means | Drawn as |
 | --- | --- |
 | on, current, hovered | inverted |
-| disabled | dashed border |
+| deactivated | dashed border |
+| focused | thicker solid line |
 | destructive | double border |
 | partial, de-emphasized | dither |
 
@@ -84,6 +85,7 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
   listCovers = true            # covers above post entries in lists
   ditherShareImages = true     # dither the Open Graph / Twitter image
   titleCards = true            # share cards drawn from titles, for pages with no image
+  titleCardSiteName = true     # your site's title at the bottom of those cards
   sourceURL = ""               # e.g. "https://github.com/you/site/blob/main/content"
 
 [[menus.social]]               # text links above the footer line, with rel="me"
@@ -114,11 +116,29 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
 | `lastmod` | Shown as "updated" when it's a later day than `date`. Or set `enableGitInfo = true` in the site config. |
 | `noindex` | `true` to ask search engines to skip the page. Add `sitemap = { disable = true }` to keep it out of the sitemap too. |
 
+### Images on phones
+
+Shrinking a dithered image drops pixels and leaves a grid over it. So the theme makes smaller versions, one for each common phone width, and each shows at its own size. On an in-between width an image can stop a few pixels short of the column.
+
 ### Share images
 
-Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then a card with its title, then `images` under `[params]` for the whole site. The home page tries the site's image before a card. Images Hugo can process are cropped to 1200×630 and dithered, drawn with 2px pixels so the dither survives being shown small. Set `ditherShareImages = false` to share the originals, or `titleCards = false` to skip the title cards.
+Open Graph and Twitter cards use Hugo's built-in templates. The theme picks the image: the page's cover, then its `images`, then a card with its title, then `images` under `[params]` for the whole site. The home page tries the site's image before a card. Images Hugo can process are cropped to 1200×630 and dithered, drawn with 2px pixels so the dither survives being shown small. Set `ditherShareImages = false` to share the originals, `titleCards = false` to skip the title cards, or `titleCardSiteName = false` to leave your site's name off them.
 
 The cards cover Latin, Greek and Cyrillic. A title in another script uses the site's image instead.
+
+### Series and tags
+
+Add a taxonomy to your site config and its terms show up under each post. One called `series` gets a bit more: its page lists the posts oldest first, and each post says which part it is.
+
+```toml
+capitalizeListTitles = false   # keep names as you typed them
+
+[taxonomies]
+  tag = "tags"
+  series = "series"
+```
+
+Hugo title-cases tag and series names unless `capitalizeListTitles` is off. With it off, give those pages their own titles in `content/tags/_index.md` and `content/series/_index.md`.
 
 ### Pages: archive and search
 

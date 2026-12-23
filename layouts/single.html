@@ -7,15 +7,17 @@
     {{- end }}
   </header>
   {{- with partial "cover.html" . }}
-  <div class="cover">{{ partial "image.html" (dict "page" $ "res" . "src" "" "alt" ($.Params.coverAlt | default "")) }}</div>
+  <div class="cover">{{ partial "image.html" (dict "page" $ "res" . "src" "" "alt" ($.Params.coverAlt | default "") "eager" true) }}</div>
   {{- end }}
   {{ partial "toc.html" . }}
   {{ .Content }}
+  <footer class="post-end">
   {{ partial "terms.html" . }}
   {{- $src := "" }}{{ with site.Params.onebit }}{{ $src = .sourceurl }}{{ end }}
   {{- if and $src .File }}
   <p class="source" data-pagefind-ignore><a href="{{ strings.TrimSuffix "/" $src }}/{{ replace .File.Path "\\" "/" }}">{{ T "view_source" }}</a></p>
   {{- end }}
+  </footer>
 </article>
 {{ partial "related.html" . }}
 {{ partial "prevnext.html" . }}

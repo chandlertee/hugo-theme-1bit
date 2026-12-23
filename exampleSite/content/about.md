@@ -7,7 +7,7 @@ I built **1-bit** as one piece of a small design system: the same two colors and
 The rules:
 
 - Two colors. No grays, no opacity, no fades.
-- State is shown with inversion, line style and dither: **inverted** means on or hovered, a *dashed* border means disabled, a double border means destructive, a dither means partial.
+- State is shown with inversion, line style and dither: **inverted** means on or hovered, a *dashed* border means deactivated, a double border means destructive, a dither means partial.
 - Text sizes are multiples of 16px, so the pixel font stays sharp. Every line is one font pixel wide.
 
 Source and install notes: [github.com/chandlertee/hugo-theme-1bit](https://github.com/chandlertee/hugo-theme-1bit).

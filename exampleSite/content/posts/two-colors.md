@@ -4,14 +4,15 @@ date = 2026-03-14T20:00:00-05:00
 tags = ["design"]
 +++
 
-Most themes say things with color: blue for links, red for danger, gray for disabled. Take color away and you need another way to say the same things.
+Most themes say things with color: blue for links, red for danger, gray for deactivated. Take color away and you need another way to say the same things.
 
 <!--more-->
 
-This theme uses four:
+This theme uses five:
 
 - **inverted:** on, current, or hovered
-- **dashed border:** disabled. Look at the pager at the bottom of the first page of posts.
+- **dashed border:** deactivated. Look at the pager at the bottom of the first page of posts.
+- **thicker line:** focused, for getting around by keyboard
 - **double border:** destructive or irreversible
 - **dither:** partial, or de-emphasized. Comments in code, the horizontal rule, every image.
 
