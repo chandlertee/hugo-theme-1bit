@@ -34,8 +34,11 @@
   titleCards = true
   # Put the site's title at the bottom of those cards.
   titleCardSiteName = true
-  # A link from each page to its source, e.g.
-  # "https://github.com/you/site/blob/main/content". Off when empty.
+  # A "View source" link at the end of each page. Needs sourceURL below.
+  # Pages can set viewSource = false.
+  viewSource = true
+  # Where your content folder is online, e.g.
+  # "https://github.com/you/site/blob/main/content". No links when empty.
   sourceURL = ""
   # Where Mermaid is loaded from, on pages that have a diagram.
   mermaidURL = "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs"

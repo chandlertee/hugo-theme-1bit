@@ -86,7 +86,8 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
   ditherShareImages = true     # dither the Open Graph / Twitter image
   titleCards = true            # share cards drawn from titles, for pages with no image
   titleCardSiteName = true     # your site's title at the bottom of those cards
-  sourceURL = ""               # e.g. "https://github.com/you/site/blob/main/content"
+  viewSource = true            # a "View source" link on each page, once sourceURL is set
+  sourceURL = ""               # your content folder, e.g. "https://github.com/you/site/blob/main/content"
 
 [[menus.social]]               # text links above the footer line, with rel="me"
   name = "GitHub"
@@ -112,6 +113,7 @@ Or as a Hugo module (needs Go installed). Run `hugo mod init github.com/you/site
 | `images` | Share images, if there's no cover. |
 | `toc` | `true` for a contents box. |
 | `related` | `false` to hide related posts. |
+| `viewSource` | `false` to hide the "View source" link. |
 | `dither` | `false` to keep this page's images in color. |
 | `lastmod` | Shown as "updated" when it's a later day than `date`. Or set `enableGitInfo = true` in the site config. |
 | `noindex` | `true` to ask search engines to skip the page. Add `sitemap = { disable = true }` to keep it out of the sitemap too. |

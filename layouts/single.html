@@ -13,8 +13,12 @@
   {{ .Content }}
   <footer class="post-end">
   {{ partial "terms.html" . }}
-  {{- $src := "" }}{{ with site.Params.onebit }}{{ $src = .sourceurl }}{{ end }}
-  {{- if and $src .File }}
+  {{- /* Needs sourceURL. Turn off with viewSource = false under
+         [params.onebit] or in front matter. */}}
+  {{- $src := "" }}{{ $on := true }}
+  {{- with site.Params.onebit }}{{ $src = .sourceurl }}{{ if isset . "viewsource" }}{{ $on = .viewsource }}{{ end }}{{ end }}
+  {{- if isset .Params "viewsource" }}{{ $on = .Params.viewsource }}{{ end }}
+  {{- if and $on $src .File }}
   <p class="source" data-pagefind-ignore><a href="{{ strings.TrimSuffix "/" $src }}/{{ replace .File.Path "\\" "/" }}">{{ T "view_source" }}</a></p>
   {{- end }}
   </footer>
